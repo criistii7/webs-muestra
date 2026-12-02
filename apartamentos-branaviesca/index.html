@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Brañaviesca · Apartamentos rurales en Onís (web de muestra)</title>
+<meta name="description" content="Web de muestra de unos apartamentos rurales inventados en los Picos de Europa: disponibilidad, precios, entorno y reserva directa.">
+<meta name="theme-color" content="#2e4636">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--niebla:#eef0eb;--blanco:#fbfbf8;--musgo:#2e4636;--musgo-2:#3c5a46;--tinta:#17201b;--gris:#56625b;--linea:#d3d9d0;--helecho:#b4572a;--helecho-2:#984720;--max:1200px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanco);color:var(--tinta);font:400 17px/1.6 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:0;text-wrap:balance}
+h2 em,h1 em{font-style:italic}
+p{margin:0 0 1em;text-wrap:pretty}
+.env{max-width:var(--max);margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--helecho);color:#fff;font:600 16px "Albert Sans",sans-serif;text-decoration:none;border:1.5px solid var(--helecho);cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--helecho-2);border-color:var(--helecho-2)}
+.btn-sec{background:transparent;color:var(--musgo);border-color:var(--musgo)}
+.btn-sec:hover{background:var(--niebla);border-color:var(--musgo)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e0a36f;outline-offset:2px}
+.etiqueta{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin:0 0 14px}
+
+.muestra{background:#101712;color:#e7ece5;font-size:13.5px;line-height:1.4;padding:9px 20px;text-align:center}
+.muestra a{color:#f0b98d;font-weight:600}
+
+/* Portada */
+.portada{position:relative;min-height:min(86svh,780px);display:flex;flex-direction:column;color:#fff;background:#24342a}
+.portada picture,.portada picture img{position:absolute;inset:0;width:100%;height:100%}
+.portada picture img{object-fit:cover;object-position:50% 40%}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,12,.55) 0%,rgba(10,16,12,0) 22%,rgba(10,16,12,0) 45%,rgba(10,16,12,.78) 100%)}
+.cab{position:relative;z-index:2}
+.cab-in{display:flex;align-items:center;gap:22px;min-height:72px}
+.marca{text-decoration:none;line-height:1}
+.marca b{display:block;font:400 30px/1 "Instrument Serif",serif}
+.marca span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-top:5px;opacity:.85;font-weight:600}
+.nav{display:none;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+.nav a{text-decoration:none;padding:12px 0}
+.idioma{display:none;gap:2px;font-size:13px;font-weight:700;letter-spacing:.06em}
+.idioma a{text-decoration:none;padding:12px 6px;opacity:.75}
+.idioma a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.cab .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:15px}
+@media(min-width:900px){.nav,.idioma{display:flex}.cab .btn{margin-left:0}}
+.portada-txt{position:relative;z-index:2;margin-top:auto;padding-bottom:44px}
+.portada h1{font-size:clamp(44px,6.4vw,82px);max-width:14ch}
+.portada .sub{font-size:clamp(17px,2vw,20px);max-width:40ch;margin:18px 0 0;color:rgba(255,255,255,.9)}
+.pie-foto{position:absolute;right:14px;bottom:12px;z-index:2;font-size:12px;color:rgba(255,255,255,.8)}
+@media(min-width:900px){.portada-txt{padding-bottom:110px}.pie-foto{bottom:92px}}
+
+/* Buscador de disponibilidad */
+.buscador{position:relative;z-index:3}
+.buscador-card{background:var(--blanco);border:1px solid var(--linea);border-radius:12px;padding:18px;box-shadow:0 18px 50px rgba(16,26,20,.14)}
+.busca{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.campo{display:grid;gap:5px;min-width:0}
+.campo.ancho{grid-column:1/-1}
+label{font-size:13.5px;font-weight:600;color:var(--gris)}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid var(--linea);border-radius:8px;background:#fff;color:var(--tinta);width:100%;min-width:0}
+textarea{min-height:90px;resize:vertical}
+.busca .btn{grid-column:1/-1;width:100%}
+.directa{font-size:14px;color:var(--gris);margin:12px 0 0}
+.directa b{color:var(--musgo)}
+.aviso{color:var(--helecho-2);font-weight:600;font-size:15px;margin:12px 0 0}
+.aviso:empty{display:none}
+@media(min-width:900px){
+  .buscador{margin-top:-62px}
+  .busca{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) auto;align-items:end}
+  .busca .btn{grid-column:auto;width:auto;padding:0 28px}
+  .campo.ancho{grid-column:auto}
+}
+@media(max-width:899px){.buscador{padding-top:18px}}
+.resultados{margin-top:16px;display:grid;gap:10px}
+.res-cab{font-size:15px;color:var(--gris);margin:4px 0 2px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;border:1px solid var(--linea);border-radius:10px;padding:14px 16px;background:#fff}
+.res h3{font-size:28px}
+.res p{margin:0;font-size:15px;color:var(--gris)}
+.res .total{font:400 26px/1 "Instrument Serif",serif;color:var(--tinta);text-align:right}
+.res .btn{grid-column:1/-1;width:100%;margin-top:8px}
+.res.no{background:var(--niebla)}
+.res.no .total{font:600 14px "Albert Sans",sans-serif;color:var(--gris);max-width:16ch}
+@media(min-width:700px){.res{grid-template-columns:minmax(0,1fr) auto auto}.res .btn{grid-column:auto;width:auto;margin-top:0}}
+.form-datos{margin-top:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--linea);padding-top:16px}
+.form-datos .campo{grid-column:span 1}
+.form-datos .campo.ancho,.form-datos .resumen,.form-datos .check,.form-datos .btn,.form-datos .aviso{grid-column:1/-1}
+.resumen{background:var(--niebla);border-radius:8px;padding:12px 14px;margin:0;font-size:15px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.4;color:var(--tinta)}
+.check input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--musgo)}
+.ok{margin-top:14px;background:var(--musgo);color:#fff;border-radius:10px;padding:22px 20px}
+.ok h3{font-size:34px;margin-bottom:8px}
+.nota{display:flex;gap:10px;align-items:flex-start;border:1.5px dashed #a9b3a7;border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:#3f4a43;background:rgba(255,255,255,.55);margin:18px 0 0}
+.nota b{flex:none;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--tinta);color:#fff;padding:4px 7px;border-radius:5px;margin-top:1px}
+.ok .nota{background:rgba(255,255,255,.08);color:rgba(255,255,255,.92);border-color:rgba(255,255,255,.4)}
+.ok .nota b{background:#f0b98d;color:var(--tinta)}
+
+/* Secciones */
+.seccion{padding:84px 0}
+.casa-grid{display:grid;gap:34px;grid-template-columns:minmax(0,1fr)}
+.casa h2,.cab-sec h2{font-size:clamp(38px,5.6vw,64px)}
+.casa p{font-size:18px;color:#36423b;max-width:52ch}
+.casa figure{margin:0}
+.casa .grande img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.cesta{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--linea)}
+.cesta img{width:110px;height:110px;object-fit:cover;border-radius:50%}
+.cesta p{font-size:16px;margin:0}
+figcaption{font-size:13px;color:var(--gris);padding-top:8px}
+@media(min-width:900px){.casa-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:72px;align-items:center}}
+.cab-sec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px;margin-bottom:34px}
+.cab-sec p{max-width:46ch;color:var(--gris);margin:0}
+
+/* Apartamentos */
+.apto{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);padding:38px 0;border-top:1px solid var(--linea)}
+.apto img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}
+.apto h3{font-size:clamp(40px,5vw,54px)}
+.apto .cap{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--helecho-2);margin:6px 0 14px}
+.apto p{color:#36423b}
+.ficha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:18px 0 22px;font-size:15.5px}
+.ficha dt{color:var(--gris);font-weight:600}
+.ficha dd{margin:0}
+.precio-fila{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.precio{font:400 34px/1 "Instrument Serif",serif}
+.precio small{font:500 15px "Albert Sans",sans-serif;color:var(--gris)}
+@media(min-width:900px){.apto{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:center}.apto:nth-of-type(even) .apto-foto{order:2}}
+
+/* Entorno */
+.entorno{background:var(--niebla)}
+.entorno-grid{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.entorno-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px}}
+.tiempos{list-style:none;margin:0;padding:0}
+.tiempos li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.tiempos .lugar{font-weight:600}
+.tiempos .min{font:400 22px/1 "Instrument Serif",serif;white-space:nowrap}
+.tiempos .barra-t{grid-column:1/-1;height:6px;border-radius:3px;background:#dde2da;overflow:hidden}
+.tiempos .barra-t i{display:block;height:100%;background:var(--musgo-2);border-radius:3px}
+.tiempos small{grid-column:1/-1;color:var(--gris);font-size:14px}
+.galeria{display:grid;grid-auto-flow:column;grid-auto-columns:76%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria figure{margin:0;scroll-snap-align:start}
+.galeria img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+@media(min-width:900px){.galeria{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:0;padding:0}}
+
+/* Opiniones */
+.opiniones{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.opiniones{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.opinion{margin:0;padding-top:22px;border-top:2px solid var(--musgo)}
+.opinion blockquote{margin:0 0 14px;font:italic 400 clamp(24px,2.8vw,32px)/1.2 "Instrument Serif",serif}
+.opinion figcaption{font-size:14.5px;color:var(--gris);padding:0}
+
+/* Preguntas */
+.preguntas{max-width:820px}
+.preguntas details{border-bottom:1px solid var(--linea)}
+.preguntas summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-weight:600;font-size:18px;min-height:56px}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary::after{content:"+";font:400 30px/1 "Instrument Serif",serif;color:var(--helecho);flex:none}
+.preguntas details[open] summary::after{content:"–"}
+.preguntas details p{padding:0 0 18px;margin:0;color:#36423b;max-width:62ch}
+
+/* Contacto */
+.contacto{background:var(--musgo);color:#fff}
+.contacto-grid{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.contacto-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}}
+.contacto h2{font-size:clamp(38px,5.6vw,62px);margin-bottom:18px}
+.contacto p{color:rgba(255,255,255,.86)}
+.contacto .etiqueta{color:rgba(255,255,255,.7)}
+.lineas{list-style:none;padding:0;margin:22px 0}
+.lineas li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lineas a{color:#fff;font-weight:600}
+.contacto .btn-sec{color:#fff;border-color:rgba(255,255,255,.7)}
+.contacto .btn-sec:hover{background:rgba(255,255,255,.08)}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+.mapa{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background-color:#3a5544;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(160deg,transparent 40%,rgba(255,255,255,.18) 40%,rgba(255,255,255,.18) 43%,transparent 43%);background-size:26px 26px,26px 26px,100% 100%;display:grid;place-items:center;text-align:center;padding:20px}
+.mapa p{font-size:14px;max-width:32ch;margin:12px auto 0}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.registro{font-size:13.5px;color:rgba(255,255,255,.7);margin-top:16px}
+
+footer{background:#101712;color:#c9d1c8;padding:44px 0 120px;font-size:14.5px}
+@media(min-width:900px){footer{padding-bottom:44px}}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:center}
+.pie .marca b{font-size:28px;color:#fff}
+.pie nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.pie nav a{color:#e7ece5;padding:12px 0}
+.creditos{margin-top:28px;border-top:1px solid #26322a;padding-top:16px;font-size:13px;color:#98a397}
+.creditos summary{cursor:pointer;font-weight:600;color:#c9d1c8;padding:12px 0}
+.creditos ul{padding-left:18px;margin:10px 0}
+.creditos li{margin:4px 0;overflow-wrap:anywhere}
+.creditos a{color:#c9d1c8}
+.firma{margin-top:14px;font-size:13px;color:#98a397}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--blanco);border-top:1px solid var(--linea);box-shadow:0 -6px 20px rgba(16,26,20,.08)}
+.barra a{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:700;text-decoration:none;font-size:15px;border:1.5px solid var(--musgo);color:var(--musgo)}
+.barra a.prin{background:var(--helecho);border-color:var(--helecho);color:#fff}
+@media(min-width:900px){.barra{display:none}}
+.toast{position:fixed;left:50%;bottom:88px;z-index:60;width:min(92vw,470px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#101712;color:#eef0eb;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.45;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:opacity .2s,transform .2s}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+.toast b{color:#f0b98d}
+@media(min-width:900px){.toast{bottom:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="muestra">Web de muestra · <b>Brañaviesca</b> son unos apartamentos inventados para enseñar cómo quedaría la web de tu alojamiento. <a href="../index.html">Ver las 3 muestras</a></div>
+
+<section class="portada" id="inicio">
+  <picture>
+    <source media="(min-width: 1000px)" srcset="img/portada-1920.jpg">
+    <img src="img/portada-1000.jpg" width="1000" height="666" alt="El lago Enol con una vaca pastando junto a la orilla y las montañas al fondo">
+  </picture>
+  <header class="cab">
+    <div class="env cab-in">
+      <a class="marca" href="#inicio"><b>Brañaviesca</b><span>Apartamentos rurales</span></a>
+      <nav class="nav" aria-label="Secciones"><a href="#apartamentos">Apartamentos</a><a href="#entorno">Entorno</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+      <div class="idioma" aria-label="Idioma"><a href="#" aria-current="true">ES</a><a href="#" data-demo="idioma">EN</a><a href="#" data-demo="idioma">FR</a></div>
+      <a class="btn" href="#reservar">Reservar</a>
+    </div>
+  </header>
+  <div class="env portada-txt">
+    <p class="etiqueta" style="color:rgba(255,255,255,.85)">Onís · Picos de Europa · Asturias</p>
+    <h1>Tres apartamentos de piedra a las puertas de los <em>Picos de Europa</em>.</h1>
+    <p class="sub">A 20 minutos de Cangas de Onís, a 30 del Cares y a 40 de los Lagos de Covadonga.</p>
+  </div>
+  <p class="pie-foto">Lago Enol, a 40 minutos</p>
+</section>
+
+<div class="env buscador" id="reservar">
+  <div class="buscador-card">
+    <form class="busca" id="busca" novalidate>
+      <div class="campo"><label for="llegada">Llegada</label><input type="date" id="llegada" name="llegada" required></div>
+      <div class="campo"><label for="salida">Salida</label><input type="date" id="salida" name="salida" required></div>
+      <div class="campo ancho"><label for="huespedes">Huéspedes</label>
+        <select id="huespedes" name="huespedes"><option value="2">2 personas</option><option value="1">1 persona</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">Más de 4</option></select></div>
+      <button class="btn" type="submit">Ver disponibilidad</button>
+    </form>
+    <p class="aviso" id="aviso-busca" role="alert"></p>
+    <p class="directa"><b>Reserva directa:</b> el mejor precio, sin comisiones de intermediarios y con cancelación gratis hasta 7 días antes.</p>
+    <div class="resultados" id="resultados" hidden aria-live="polite"></div>
+    <form class="form-datos" id="form-datos" novalidate hidden>
+      <p class="resumen" id="resumen"></p>
+      <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+      <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required></div>
+      <div class="campo ancho"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+      <div class="campo ancho"><label for="mensaje">Mensaje <span style="font-weight:400">(opcional)</span></label><textarea id="mensaje" name="mensaje" placeholder="Hora aproximada de llegada, si venís con perro…"></textarea></div>
+      <label class="check"><input type="checkbox" name="privacidad"> He leído la política de privacidad y acepto que usen mis datos para gestionar la reserva.</label>
+      <p class="aviso" id="aviso-datos" role="alert"></p>
+      <button class="btn" type="submit">Enviar solicitud de reserva</button>
+    </form>
+    <div class="ok" id="ok" hidden>
+      <h3>Solicitud enviada</h3>
+      <p id="ok-texto"></p>
+      <p class="nota"><b>Muestra</b><span>Aquí no se envía nada. En tu web, la solicitud te llega por correo o WhatsApp. Si usas Booking o Airbnb, el calendario se puede sincronizar con ellos para no duplicar reservas.</span></p>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="seccion casa">
+  <div class="env casa-grid">
+    <div>
+      <p class="etiqueta">La casa</p>
+      <h2>Una casa de piedra de 1890, <em>rehecha con calma</em>.</h2>
+      <p>Muros de piedra, vigas de castaño y calefacción en todas las estancias. Tres apartamentos independientes, cada uno con su cocina y su entrada, en una aldea tranquila de Onís.</p>
+      <p>Se aparca en la puerta y en diez minutos estás en un sendero.</p>
+      <div class="cesta">
+        <img src="img/manzanas.jpg" width="900" height="600" loading="lazy" alt="Cesta de manzanas sobre una mesa de madera">
+        <p><b>Al llegar</b>, una cesta con manzanas, queso de la zona y una botella de sidra.</p>
+      </div>
+    </div>
+    <figure class="grande">
+      <img src="img/casa.jpg" width="1000" height="750" loading="lazy" alt="Casa de piedra con tejado de pizarra en un prado verde junto al bosque">
+      <figcaption>La casa y el prado.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="seccion" id="apartamentos" style="padding-top:20px">
+  <div class="env">
+    <div class="cab-sec">
+      <div><p class="etiqueta">Los apartamentos</p><h2>Elige el tuyo</h2></div>
+      <p>Los tres tienen cocina completa, wifi, calefacción y ropa de cama y baño. La limpieza final va incluida.</p>
+    </div>
+    <article class="apto">
+      <div class="apto-foto"><img src="img/payar.jpg" width="1200" height="796" loading="lazy" alt="Dormitorio con pared de piedra y puerta de cristal a una terraza con vistas"></div>
+      <div>
+        <h3>El Payar</h3>
+        <p class="cap">2 personas · 45 m²</p>
+        <p>En la planta de arriba, con una terraza que mira al valle. Para parejas que quieren silencio.</p>
+        <dl class="ficha"><dt>Cama</dt><dd>Doble de 160 cm</dd><dt>Cocina</dt><dd>Abierta al salón</dd><dt>Extra</dt><dd>Terraza con vistas</dd></dl>
+        <div class="precio-fila"><p class="precio" style="margin:0">85 € <small>/ noche</small></p><a class="btn btn-sec" href="#reservar">Ver fechas</a></div>
+      </div>
+    </article>
+    <article class="apto">
+      <div class="apto-foto"><img src="img/tenada.jpg" width="1200" height="900" loading="lazy" alt="Salón con vigas de madera vistas, sofá y mesa de comedor"></div>
+      <div>
+        <h3>La Tenada</h3>
+        <p class="cap">Hasta 4 personas · 70 m²</p>
+        <p>El más grande: dos dormitorios y un salón alto con las vigas a la vista. Para familias o dos parejas.</p>
+        <dl class="ficha"><dt>Camas</dt><dd>Una doble y dos individuales</dd><dt>Cocina</dt><dd>Con lavavajillas y horno</dd><dt>Extra</dt><dd>Dos baños</dd></dl>
+        <div class="precio-fila"><p class="precio" style="margin:0">125 € <small>/ noche</small></p><a class="btn btn-sec" href="#reservar">Ver fechas</a></div>
+      </div>
+    </article>
+    <article class="apto">
+      <div class="apto-foto"><img src="img/corte.jpg" width="1200" height="900" loading="lazy" alt="Sala con pared de piedra, mesa redonda de madera y ventana"></div>
+      <div>
+        <h3>La Corte</h3>
+        <p class="cap">Hasta 3 personas · 50 m²</p>
+        <p>En la planta baja, con la pared de piedra original y un patio propio. Aquí admitimos perros.</p>
+        <dl class="ficha"><dt>Camas</dt><dd>Doble de 150 cm y sofá cama</dd><dt>Cocina</dt><dd>Completa</dd><dt>Extra</dt><dd>Patio cerrado y mascotas</dd></dl>
+        <div class="precio-fila"><p class="precio" style="margin:0">95 € <small>/ noche</small></p><a class="btn btn-sec" href="#reservar">Ver fechas</a></div>
+      </div>
+    </article>
+    <p class="nota"><b>Muestra</b><span>Precios de ejemplo; los viernes y sábados suman 15 € por noche. En tu web, cada apartamento con sus fotos, sus camas y su precio, y el buscador de arriba calcula el total.</span></p>
+  </div>
+</section>
+
+<section class="seccion entorno" id="entorno">
+  <div class="env">
+    <div class="cab-sec">
+      <div><p class="etiqueta">El entorno</p><h2>Todo cerca, <em>sin prisas</em>.</h2></div>
+      <p>Tiempos aproximados en coche desde la casa.</p>
+    </div>
+    <div class="entorno-grid">
+      <div>
+        <ul class="tiempos">
+          <li><span class="lugar">Cangas de Onís</span><span class="min">20 min</span><span class="barra-t"><i style="width:19%"></i></span></li>
+          <li><span class="lugar">Arenas de Cabrales</span><span class="min">20 min</span><span class="barra-t"><i style="width:19%"></i></span></li>
+          <li><span class="lugar">Poncebos, inicio de la Ruta del Cares</span><span class="min">30 min</span><span class="barra-t"><i style="width:29%"></i></span></li>
+          <li><span class="lugar">Llanes</span><span class="min">35 min</span><span class="barra-t"><i style="width:33%"></i></span></li>
+          <li><span class="lugar">Lagos de Covadonga</span><span class="min">40 min</span><span class="barra-t"><i style="width:38%"></i></span><small>En Semana Santa, de junio a mediados de octubre y en algunos puentes, a los Lagos se sube en autobús desde Cangas de Onís: la carretera se cierra a los coches.</small></li>
+          <li><span class="lugar">Playa de Santa Marina, Ribadesella</span><span class="min">40 min</span><span class="barra-t"><i style="width:38%"></i></span></li>
+          <li><span class="lugar">Oviedo</span><span class="min">1 h 25 min</span><span class="barra-t"><i style="width:81%"></i></span></li>
+          <li><span class="lugar">Aeropuerto de Asturias</span><span class="min">1 h 45 min</span><span class="barra-t"><i style="width:100%"></i></span></li>
+        </ul>
+        <p class="nota"><b>Muestra</b><span>Los tiempos son reales, calculados desde Benia de Onís con OpenStreetMap. En tu web irían los de tu casa, y el aviso de los Lagos con las fechas de cada año.</span></p>
+      </div>
+      <div class="galeria" aria-label="Fotos del entorno">
+        <figure><img src="img/cares.jpg" width="1000" height="750" loading="lazy" alt="Desfiladero del Cares entre paredes de roca"><figcaption>Ruta del Cares</figcaption></figure>
+        <figure><img src="img/puente.jpg" width="1000" height="750" loading="lazy" alt="Puente romano de Cangas de Onís sobre el río Sella"><figcaption>Puente romano, Cangas de Onís</figcaption></figure>
+        <figure><img src="img/horreo.jpg" width="1000" height="666" loading="lazy" alt="Hórreo asturiano de madera con tejado de pizarra"><figcaption>Hórreo asturiano</figcaption></figure>
+        <figure><img src="img/vaca.jpg" width="1000" height="750" loading="lazy" alt="Vaca casina con su ternero en un prado"><figcaption>Vaca casina con su xatu</figcaption></figure>
+        <figure><img src="img/bulnes.jpg" width="1000" height="666" loading="lazy" alt="Casas de piedra de Bulnes entre montañas"><figcaption>Bulnes</figcaption></figure>
+        <figure><img src="img/aldea.jpg" width="1000" height="750" loading="lazy" alt="Aldea de Gamonéu de Onís entre prados verdes"><figcaption>Gamonéu de Onís</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="env">
+    <div class="cab-sec"><div><p class="etiqueta">Opiniones</p><h2>Quien ya vino</h2></div><p>Opiniones de ejemplo. En tu web, las tuyas de Google o de Booking.</p></div>
+    <div class="opiniones">
+      <figure class="opinion"><blockquote>«Despertarse con la niebla subiendo por el valle no tiene precio. La Tenada, impecable, y la cesta de bienvenida, un detalle.»</blockquote><figcaption>Elena y Javier · Madrid · octubre</figcaption></figure>
+      <figure class="opinion"><blockquote>«Vinimos con la perra y en La Corte estuvo como en casa. Cerca del Cares y lejos del ruido.»</blockquote><figcaption>Sophie · Burdeos · julio</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="preguntas" style="padding-top:20px">
+  <div class="env">
+    <div class="cab-sec"><div><p class="etiqueta">Antes de venir</p><h2>Preguntas</h2></div></div>
+    <div class="preguntas">
+      <details><summary>¿A qué hora se entra y se sale?</summary><p>Entrada desde las 16:00 y salida hasta las 12:00. Si llegáis tarde, os dejamos las llaves en un cajetín con código.</p></details>
+      <details><summary>¿Admitís mascotas?</summary><p>Sí, en La Corte, que tiene patio cerrado. Avisadnos al reservar.</p></details>
+      <details><summary>¿Hay wifi?</summary><p>Sí, en los tres apartamentos.</p></details>
+      <details><summary>¿Dónde se aparca?</summary><p>Delante de la casa, gratis.</p></details>
+      <details><summary>¿Y si tengo que cancelar?</summary><p>Gratis hasta 7 días antes de la llegada. Después, la señal no se devuelve.</p></details>
+      <details><summary>¿Hay que traer sábanas y toallas?</summary><p>No. La ropa de cama y de baño va incluida, igual que la limpieza final.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="seccion contacto" id="contacto">
+  <div class="env contacto-grid">
+    <div>
+      <p class="etiqueta">Contacto</p>
+      <h2>¿Dudas? Escríbenos.</h2>
+      <p>Contestamos en el día, también por WhatsApp.</p>
+      <ul class="lineas">
+        <li><span>Teléfono</span><a href="#" data-demo="llamar">985 000 000</a></li>
+        <li><span>WhatsApp</span><a href="#" data-demo="whatsapp">Escribir</a></li>
+        <li><span>Correo</span><a href="#" data-demo="correo">hola@branaviesca.example</a></li>
+        <li><span>Dónde</span><span>Benia de Onís (Asturias)</span></li>
+      </ul>
+      <div class="botones"><a class="btn" href="#reservar">Ver disponibilidad</a><a class="btn btn-sec" href="#" data-demo="llegar">Cómo llegar</a></div>
+      <p class="registro">Registro de Turismo del Principado de Asturias: AT.000.AS (número de ejemplo).</p>
+    </div>
+    <div class="mapa" id="mapa">
+      <div>
+        <button class="btn" type="button" id="cargar-mapa">Ver el mapa</button>
+        <p>El mapa de Google se carga al tocarlo. Así la web no pone cookies de Google a quien no lo abre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="env">
+    <div class="pie">
+      <a class="marca" href="#inicio"><b>Brañaviesca</b></a>
+      <nav aria-label="Legal"><a href="#" data-demo="legal">Aviso legal</a><a href="#" data-demo="legal">Privacidad</a><a href="#" data-demo="legal">Cookies</a><a href="#" data-demo="redes">Instagram</a></nav>
+    </div>
+    <details class="creditos"><summary>Créditos de las fotos</summary><!--CREDITOS--><ul><li><a href="https://commons.wikimedia.org/wiki/File%3AVistas_lagos_de_covadonga_12.jpg" rel="noopener">Vistas lagos de covadonga 12</a>, de Luis Parra Rubio · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AAgriturismo_Baita_Pianello_%28Blessagno%29_03.jpg" rel="noopener">Agriturismo Baita Pianello (Blessagno) 03</a>, de Kaitu · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="noopener">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AHABITACION.jpg" rel="noopener">HABITACION</a>, de Claudia Cárdenas Ovando · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AAgriturismo_Cavazzone%2C_Viano%2C_Italy%2C_2019_-_room.jpg" rel="noopener">Agriturismo Cavazzone, Viano, Italy, 2019 - room</a>, de Kgbo · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AChambre_d%27h%C3%B4tes_-_salon.jpg" rel="noopener">Chambre d&#x27;hôtes - salon</a>, de Gzen92 · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3ARuta_del_Cares_foto.jpg" rel="noopener">Ruta del Cares foto</a>, de Acebal · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3APicos_de_Europa%2C_Asturias-2.jpg" rel="noopener">Picos de Europa, Asturias-2</a>, de Bikerhiker75 · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AH%C3%B3rreo_asturiano_con_mandil..jpg" rel="noopener">Hórreo asturiano con mandil.</a>, de Afayadizuu · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AVaca_casina_con_xatu_%28cropped%29.JPG" rel="noopener">Vaca casina con xatu (cropped)</a>, de Parraguesu · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AJ22_911_Bulnes-La_Villa.jpg" rel="noopener">J22 911 Bulnes-La Villa</a>, de Falk2 · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AGamoneu_de_Onis_%28_Picos_de_Europa_%29_-_panoramio.jpg" rel="noopener">Gamoneu de Onis ( Picos de Europa ) - panoramio</a>, de McBodes · <a href="https://creativecommons.org/licenses/by/3.0" rel="noopener">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AFresh_apples_and_herbs_in_a_woven_basket_on_a_wooden_table.jpg" rel="noopener">Fresh apples and herbs in a woven basket on a wooden table</a>, de Shixart1985 · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a></li></ul><p>Fotos de Wikimedia Commons, recortadas y reducidas para la web. Se usan con su licencia; en la web real irían las fotos del negocio.</p><!--/CREDITOS--></details>
+    <p class="firma">Web de muestra hecha por Cristian Petre. Brañaviesca no existe: es un ejemplo con datos inventados.</p>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Acciones rápidas"><a href="#" data-demo="whatsapp">WhatsApp</a><a class="prin" href="#reservar">Ver disponibilidad</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var MSG = {
+    llamar: 'este botón llama directamente a tu teléfono. Aquí el número es de ejemplo.',
+    whatsapp: 'este botón abre WhatsApp con un mensaje ya escrito: «Hola, ¿tenéis libre el fin de semana…?».',
+    llegar: 'este botón abre Google Maps con la ruta hasta la casa.',
+    redes: 'aquí van tus perfiles de Instagram y Facebook.',
+    legal: 'aviso legal, privacidad y cookies adaptados a tu alojamiento (RGPD y LSSI).',
+    correo: 'este enlace abre el correo para escribiros.',
+    idioma: 'la web en inglés y en francés, para que el turista de fuera reserve en su idioma.'
+  };
+  var toast = document.getElementById('toast'), tt;
+  function aviso(t){ toast.innerHTML = '<b>En tu web:</b> ' + t; toast.classList.add('ver'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('ver'); }, 5000); }
+  document.addEventListener('click', function(e){ var a = e.target.closest('[data-demo]'); if(!a) return; e.preventDefault(); aviso(MSG[a.dataset.demo] || ''); });
+
+  var APTS = [{n:'El Payar', cap:2, precio:85}, {n:'La Tenada', cap:4, precio:125}, {n:'La Corte', cap:3, precio:95}];
+  function madrid(){ return new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'})); }
+  function iso(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function lee(v){ var p = v.split('-').map(Number); return new Date(p[0], p[1]-1, p[2]); }
+  function largo(d){ return d.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}).replace(',', ''); }
+  function mas(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  // Ocupación inventada pero estable: depende solo de la fecha y del apartamento
+  function ocupado(i, d){ var n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); return ((n * 7 + i * 5) % 11) < 2; }
+
+  var busca = document.getElementById('busca'), lle = busca.llegada, sal = busca.salida, hue = busca.huespedes;
+  var avisoB = document.getElementById('aviso-busca'), res = document.getElementById('resultados');
+  var fd = document.getElementById('form-datos'), ok = document.getElementById('ok'), elegido = null;
+  var hoy = madrid(); hoy.setHours(0,0,0,0);
+  lle.min = iso(hoy); sal.min = iso(mas(hoy, 1));
+  lle.addEventListener('change', function(){
+    if(!lle.value) return;
+    var a = lee(lle.value); sal.min = iso(mas(a, 1));
+    if(!sal.value || sal.value <= lle.value) sal.value = iso(mas(a, 2));
+  });
+  busca.addEventListener('submit', function(e){
+    e.preventDefault(); avisoB.textContent = ''; res.hidden = true; fd.hidden = true; ok.hidden = true;
+    if(!lle.value || !sal.value){ avisoB.textContent = 'Elige la fecha de llegada y la de salida.'; return; }
+    var a = lee(lle.value), b = lee(sal.value), noches = Math.round((b - a) / 864e5), g = +hue.value;
+    if(a < hoy){ avisoB.textContent = 'La llegada no puede ser antes de hoy.'; return; }
+    if(noches < 1){ avisoB.textContent = 'La salida tiene que ser después de la llegada.'; return; }
+    if(noches < 2){ avisoB.textContent = 'La estancia mínima es de 2 noches.'; return; }
+    if(noches > 21){ avisoB.textContent = 'Para más de 3 semanas, escríbenos y lo hablamos.'; return; }
+    if(g > 4){ avisoB.textContent = 'Para más de 4 personas, escríbenos: podemos juntar dos apartamentos.'; return; }
+    var html = '<p class="res-cab">Del ' + largo(a) + ' al ' + largo(b) + ' · ' + noches + ' noches · ' + g + (g === 1 ? ' persona' : ' personas') + '</p>', libres = 0;
+    APTS.forEach(function(ap, i){
+      var total = 0, libre = true;
+      for(var k = 0; k < noches; k++){ var d = mas(a, k), w = d.getDay(); total += ap.precio + ((w === 5 || w === 6) ? 15 : 0); if(ocupado(i, d)) libre = false; }
+      if(g > ap.cap) html += '<div class="res no"><div><h3>' + ap.n + '</h3><p>Hasta ' + ap.cap + ' personas</p></div><p class="total">No cabéis ' + g + '</p></div>';
+      else if(!libre) html += '<div class="res no"><div><h3>' + ap.n + '</h3><p>Hasta ' + ap.cap + ' personas</p></div><p class="total">Ocupado alguna de esas noches</p></div>';
+      else { libres++; html += '<div class="res"><div><h3>' + ap.n + '</h3><p>' + Math.round(total / noches) + ' € de media por noche</p></div><p class="total">' + total + ' €</p><button class="btn" type="button" data-i="' + i + '" data-total="' + total + '">Reservar</button></div>'; }
+    });
+    if(!libres) html += '<p class="aviso">En esas fechas no queda nada libre. Prueba a mover la llegada un día.</p>';
+    res.innerHTML = html; res.hidden = false;
+    res._datos = {a:a, b:b, noches:noches, g:g};
+  });
+  res.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-i]'); if(!b) return;
+    var d = res._datos, ap = APTS[+b.dataset.i];
+    elegido = {ap:ap, total:+b.dataset.total, d:d};
+    document.getElementById('resumen').textContent = ap.n + ' · del ' + largo(d.a) + ' al ' + largo(d.b) + ' (' + d.noches + ' noches) · ' + d.g + (d.g === 1 ? ' persona' : ' personas') + ' · Total: ' + b.dataset.total + ' €';
+    fd.hidden = false; ok.hidden = true; fd.nombre.focus();
+  });
+  fd.addEventListener('submit', function(e){
+    e.preventDefault(); var m = document.getElementById('aviso-datos'); m.textContent = '';
+    if(!fd.nombre.value.trim()){ m.textContent = 'Falta tu nombre.'; fd.nombre.focus(); return; }
+    if(fd.telefono.value.replace(/\D/g,'').length < 9){ m.textContent = 'Revisa el teléfono: faltan números.'; fd.telefono.focus(); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fd.correo.value.trim())){ m.textContent = 'Revisa el correo.'; fd.correo.focus(); return; }
+    if(!fd.privacidad.checked){ m.textContent = 'Marca la casilla de privacidad para seguir.'; return; }
+    var x = elegido;
+    document.getElementById('ok-texto').textContent = x.ap.n + ', del ' + largo(x.d.a) + ' al ' + largo(x.d.b) + ' (' + x.d.noches + ' noches), ' + x.d.g + (x.d.g === 1 ? ' persona' : ' personas') + '. Total: ' + x.total + ' €. Te contestamos en menos de 24 horas para confirmarla y pedirte la señal.';
+    fd.hidden = true; res.hidden = true; ok.hidden = false;
+  });
+
+  document.getElementById('cargar-mapa').addEventListener('click', function(){
+    document.getElementById('mapa').innerHTML = '<iframe title="Mapa de Benia de Onís (Asturias)" src="https://maps.google.com/maps?q=Benia%20de%20On%C3%ADs%2C%20Asturias&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+  });
+})();
+</script>
+</body>
+</html>

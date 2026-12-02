@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pauta Fisioterapia · Oviedo (web de muestra)</title>
+<meta name="description" content="Web de muestra de una clínica de fisioterapia inventada: tratamientos, tarifas, cita online y horario.">
+<meta name="theme-color" content="#134e4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#f6f5f1;--blanco:#fff;--tinta:#0f2321;--petroleo:#134e4a;--petroleo-2:#0d3a37;--menta:#dcebe5;--menta-2:#eef5f2;--coral:#d9583a;--coral-2:#bd4528;--gris:#4f5f5b;--linea:#d8e1dc;--max:1180px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17.5px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Schibsted Grotesk",sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+.env{max-width:var(--max);margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;background:var(--coral);color:#fff;font:700 16.5px "Schibsted Grotesk",sans-serif;text-decoration:none;border:2px solid var(--coral);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--coral-2);border-color:var(--coral-2)}
+.btn-sec{background:transparent;color:var(--petroleo);border-color:var(--petroleo)}
+.btn-sec:hover{background:var(--menta-2);border-color:var(--petroleo)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #f2a283;outline-offset:2px}
+.muestra{background:var(--petroleo-2);color:#e3eeea;font-size:13.5px;line-height:1.4;padding:9px 20px;text-align:center}
+.muestra a{color:#ffc2ad;font-weight:700}
+
+/* Cabecera */
+.cab{position:sticky;top:0;z-index:30;background:rgba(246,245,241,.97);border-bottom:1px solid var(--linea)}
+.cab-in{display:flex;align-items:center;gap:22px;min-height:66px}
+.marca{text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.marca b{font:800 28px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.05em;color:var(--petroleo)}
+.marca b i{font-style:normal;color:var(--coral)}
+.marca span{font-size:14px;color:var(--gris)}
+.nav{display:none;gap:24px;margin-left:auto;font-weight:700;font-size:15px}
+.nav a{text-decoration:none;padding:12px 0}
+.nav a:hover{color:var(--coral-2)}
+.cab .btn{margin-left:auto;min-height:44px;padding:0 18px;font-size:15.5px}
+.cab .btn{white-space:nowrap}
+@media(max-width:519px){.marca{flex-direction:column;align-items:flex-start;gap:3px}.marca span{font-size:12.5px}}
+@media(min-width:940px){.nav{display:flex}.cab .btn{margin-left:0}}
+
+/* Portada */
+.portada{padding:42px 0 64px}
+.portada-grid{display:grid;gap:34px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:940px){.portada{padding:64px 0 88px}.portada-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px}.foto-portada img{aspect-ratio:4/3}}
+.estado{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;font-weight:700;background:var(--blanco);border:1px solid var(--linea);padding:7px 14px;border-radius:999px;margin:0 0 22px}
+.estado i{width:9px;height:9px;border-radius:50%;background:#aaa;flex:none}
+.estado.si i{background:#2fa36b;box-shadow:0 0 0 4px rgba(47,163,107,.16)}
+.estado.no i{background:var(--coral)}
+.portada h1{font-size:clamp(40px,5.6vw,66px);color:var(--petroleo-2)}
+.portada h1 span{color:var(--coral)}
+.portada .sub{font-size:clamp(18px,2vw,20px);color:#33433f;max-width:40ch;margin:22px 0 28px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.garantias{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15.5px;color:var(--gris)}
+.garantias li::before{content:"✓ ";color:var(--petroleo);font-weight:700}
+.foto-portada{position:relative;margin:0}
+.foto-portada img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:24px}
+.hueco{position:absolute;left:16px;bottom:16px;right:16px;max-width:330px;background:var(--blanco);border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px rgba(15,35,33,.18);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center}
+.hueco small{grid-column:1;font-size:13px;color:var(--gris);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.hueco b{grid-column:1;font:800 20px/1.15 "Schibsted Grotesk",sans-serif;color:var(--petroleo-2)}
+.hueco a{grid-column:2;grid-row:1/span 2;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:var(--menta);color:var(--petroleo-2);font-weight:700;text-decoration:none;font-size:15px}
+
+/* Secciones */
+.seccion{padding:84px 0}
+.blanca{background:var(--blanco)}
+.cab-sec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 40px;margin-bottom:36px}
+.cab-sec h2{font-size:clamp(36px,5.4vw,58px);color:var(--petroleo-2)}
+.cab-sec p{max-width:46ch;color:var(--gris);margin:0}
+.nota{display:flex;gap:10px;align-items:flex-start;border:1.5px dashed #9fb3ac;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:#3a4a46;background:rgba(255,255,255,.6);margin:24px 0 0}
+.nota b{flex:none;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--petroleo-2);color:#fff;padding:4px 7px;border-radius:6px;margin-top:1px}
+
+/* Qué tratamos */
+.tratamos{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:699px){.grupo{padding:16px 14px}.grupo h3{font-size:19px}.grupo li{font-size:15px;padding:7px 0}}
+@media(min-width:1040px){.tratamos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grupo{background:var(--menta-2);border-radius:18px;padding:22px}
+.grupo h3{font-size:22px;color:var(--petroleo);margin-bottom:12px}
+.grupo ul{list-style:none;margin:0;padding:0}
+.grupo li{padding:9px 0;border-top:1px solid var(--linea);font-size:16.5px}
+.grupo li:first-child{border-top:0}
+
+/* Cómo trabajamos */
+.como{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:940px){.como{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}.como-cab{position:sticky;top:100px;align-self:start}}
+.como-cab h2{font-size:clamp(36px,5.4vw,58px);color:var(--petroleo-2);margin-bottom:16px}
+.como-cab p{color:var(--gris);max-width:36ch}
+.paso-t{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding:28px 0;border-top:1px solid var(--linea)}
+.paso-t:first-child{border-top:0;padding-top:0}
+@media(min-width:640px){.paso-t{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}}
+.num{font:800 15px "Schibsted Grotesk",sans-serif;color:var(--coral-2);letter-spacing:.06em}
+.paso-t h3{font-size:30px;color:var(--petroleo-2);margin:6px 0 10px}
+.paso-t p{color:#33433f;margin:0}
+.paso-t img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+
+/* Tarifas */
+.tarifas{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;overflow:hidden}
+.tarifa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px 22px;border-top:1px solid var(--linea)}
+.tarifa:first-child{border-top:0}
+.tarifa b{font-size:18px}
+.tarifa small{grid-column:1;color:var(--gris);font-size:15px}
+.tarifa .p{grid-column:2;grid-row:1/span 2;font:800 26px/1 "Schibsted Grotesk",sans-serif;color:var(--petroleo-2);text-align:right}
+.tarifa .p small{display:block;font:700 13px "Schibsted Grotesk",sans-serif;color:var(--coral-2);margin-top:4px}
+.tarifa.destacada{background:var(--menta-2)}
+.tarifas-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:940px){.tarifas-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:start}}
+.equipo{display:grid;gap:14px}
+.persona{background:var(--petroleo);color:#fff;border-radius:18px;padding:22px}
+.persona h3{font-size:24px;margin-bottom:4px}
+.persona p{margin:0;color:rgba(255,255,255,.85);font-size:16px}
+.persona small{display:block;margin-top:10px;color:rgba(255,255,255,.65);font-size:13.5px}
+.equipo figure{margin:0}
+.equipo img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px}
+.equipo figcaption{font-size:13.5px;color:var(--gris);padding-top:8px}
+
+/* Cita */
+.cita{background:var(--petroleo-2);color:#fff}
+.cita-grid{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:940px){.cita-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:60px;align-items:start}}
+.cita h2{font-size:clamp(38px,5.6vw,60px);margin-bottom:16px}
+.cita-txt p{color:rgba(255,255,255,.85);max-width:34ch}
+.cita-txt .btn-sec{color:#fff;border-color:rgba(255,255,255,.7)}
+.cita-txt .btn-sec:hover{background:rgba(255,255,255,.08)}
+.tarjeta{background:var(--blanco);color:var(--tinta);border-radius:22px;padding:22px 18px}
+@media(min-width:640px){.tarjeta{padding:28px}}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+legend{display:flex;align-items:center;gap:10px;font:800 19px "Schibsted Grotesk",sans-serif;color:var(--petroleo-2);margin-bottom:12px;padding:0}
+legend span{width:28px;height:28px;border-radius:50%;background:var(--menta);display:grid;place-items:center;font-size:14px;flex:none}
+.servicios{display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.serv{position:relative;cursor:pointer}
+.serv input{position:absolute;opacity:0;pointer-events:none}
+.serv span{display:block;height:100%;border:1.5px solid var(--linea);border-radius:14px;padding:12px 14px;min-height:64px}
+.serv b{display:block;font-size:16px;line-height:1.25}
+.serv small{color:var(--gris);font-size:14px}
+.serv input:checked + span{border-color:var(--petroleo);background:var(--menta-2);box-shadow:inset 0 0 0 1px var(--petroleo)}
+.serv input:focus-visible + span{outline:3px solid #f2a283;outline-offset:2px}
+.dias{display:grid;grid-auto-flow:column;grid-auto-columns:72px;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.dias::-webkit-scrollbar{display:none}
+@media(min-width:640px){.dias{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-columns:auto;overflow:visible}}
+.dia{min-height:72px;border:1.5px solid var(--linea);border-radius:14px;background:var(--blanco);cursor:pointer;font:inherit;color:var(--tinta);display:grid;place-items:center;padding:6px 4px;line-height:1.1}
+.dia small{font-size:12.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.05em}
+.dia b{font:800 22px "Schibsted Grotesk",sans-serif}
+.dia[aria-pressed=true]{background:var(--petroleo);border-color:var(--petroleo);color:#fff}
+.dia[aria-pressed=true] small{color:rgba(255,255,255,.8)}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.hora{min-height:46px;border:1.5px solid var(--linea);border-radius:12px;background:var(--blanco);font:700 16px "Schibsted Grotesk",sans-serif;color:var(--tinta);cursor:pointer}
+.hora:disabled{background:var(--fondo);color:#9aa6a2;text-decoration:line-through;cursor:not-allowed;border-style:dashed}
+.hora[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.sin-horas{color:var(--gris);font-size:15px;margin:0}
+.datos{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.campo{display:grid;gap:5px;min-width:0}
+.campo.ancho,.datos .check,.datos .btn,.datos .aviso,.resumen{grid-column:1/-1}
+label{font-weight:700;font-size:14.5px}
+input,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;color:var(--tinta);width:100%;min-width:0}
+textarea{min-height:80px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;line-height:1.4}
+.check input{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--petroleo)}
+.resumen{background:var(--menta-2);border-radius:12px;padding:12px 14px;margin:0;font-size:15.5px}
+.aviso{color:var(--coral-2);font-weight:700;font-size:15px;margin:0}
+.aviso:empty{display:none}
+.datos .btn{width:100%}
+.ok{text-align:left}
+.ok h3{font-size:34px;color:var(--petroleo-2);margin-bottom:10px}
+
+/* Opiniones */
+.opiniones{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:940px){.opiniones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opinion{margin:0;background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:22px}
+.opinion .estrellas{color:var(--coral);letter-spacing:3px}
+.opinion blockquote{margin:10px 0 14px;font-size:17.5px}
+.opinion figcaption{color:var(--gris);font-size:14.5px}
+
+/* Preguntas */
+.preguntas{display:grid;gap:10px;max-width:860px}
+.preguntas details{background:var(--blanco);border:1px solid var(--linea);border-radius:16px;padding:0 20px}
+.preguntas summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:700;font-size:17.5px}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary::after{content:"+";font:800 24px/1 "Schibsted Grotesk",sans-serif;color:var(--coral);flex:none}
+.preguntas details[open] summary::after{content:"–"}
+.preguntas details p{margin:0;padding:0 0 18px;color:#33433f}
+
+/* Horario y contacto */
+.contacto-grid{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:940px){.contacto-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.tabla{width:100%;border-collapse:collapse;font-size:16.5px;margin:6px 0 18px}
+.tabla th{text-align:left;font-weight:700;padding:11px 0;border-bottom:1px solid var(--linea);width:38%}
+.tabla td{padding:11px 0;border-bottom:1px solid var(--linea)}
+.tabla tr.hoy th,.tabla tr.hoy td{color:var(--coral-2)}
+.tabla tr.hoy th::after{content:" · hoy"}
+.mapa{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--linea);background-color:var(--menta);background-image:linear-gradient(rgba(19,78,74,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(19,78,74,.08) 1px,transparent 1px),linear-gradient(35deg,transparent 52%,rgba(255,255,255,.8) 52%,rgba(255,255,255,.8) 55%,transparent 55%);background-size:24px 24px,24px 24px,100% 100%;display:grid;place-items:center;text-align:center;padding:20px}
+.mapa p{font-size:14px;color:#33433f;max-width:32ch;margin:12px auto 0}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.legal-sanitario{font-size:13.5px;color:var(--gris);margin-top:16px}
+
+footer{background:var(--petroleo-2);color:#cfe0da;padding:44px 0 120px;font-size:14.5px}
+@media(min-width:940px){footer{padding-bottom:44px}}
+.pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 40px}
+.pie .marca b{color:#fff}
+.pie nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.pie nav a{color:#fff;padding:12px 0}
+.creditos{margin-top:26px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font-size:13px;color:#a9c2ba}
+.creditos summary{cursor:pointer;font-weight:700;color:#cfe0da;padding:12px 0}
+.creditos ul{padding-left:18px;margin:10px 0}
+.creditos li{margin:4px 0;overflow-wrap:anywhere}
+.creditos a{color:#cfe0da}
+.firma{margin-top:14px;font-size:13px;color:#a9c2ba}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--fondo);border-top:1px solid var(--linea);box-shadow:0 -6px 20px rgba(15,35,33,.08)}
+.barra a{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;border:1.5px solid var(--petroleo);color:var(--petroleo)}
+.barra a.prin{background:var(--coral);border-color:var(--coral);color:#fff}
+@media(min-width:940px){.barra{display:none}}
+.toast{position:fixed;left:50%;bottom:88px;z-index:60;width:min(92vw,470px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--petroleo-2);color:#eef5f2;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:opacity .2s,transform .2s}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+.toast b{color:#ffc2ad}
+@media(min-width:940px){.toast{bottom:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="muestra">Web de muestra · <b>Pauta</b> es una clínica inventada para enseñar cómo quedaría la web de un negocio con cita. <a href="../index.html">Ver las 3 muestras</a></div>
+
+<header class="cab">
+  <div class="env cab-in">
+    <a class="marca" href="#inicio" aria-label="Pauta Fisioterapia, inicio"><b>pauta<i>.</i></b><span>fisioterapia · Oviedo</span></a>
+    <nav class="nav" aria-label="Secciones"><a href="#tratamos">Qué tratamos</a><a href="#como">Cómo trabajamos</a><a href="#tarifas">Tarifas</a><a href="#preguntas">Preguntas</a><a href="#contacto">Horario</a></nav>
+    <a class="btn" href="#cita">Pedir cita</a>
+  </div>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="env portada-grid">
+    <div>
+      <p class="estado" data-estado><i></i><span>Abierto</span></p>
+      <h1>Primero entendemos qué te pasa. <span>Después, te damos pauta.</span></h1>
+      <p class="sub">Fisioterapia en el centro de Oviedo. Sesiones de 50 minutos, siempre con el mismo fisio, y ejercicios para seguir en casa.</p>
+      <div class="acciones"><a class="btn" href="#cita">Pedir cita online</a><a class="btn btn-sec" href="#" data-demo="llamar">Llamar</a></div>
+      <ul class="garantias"><li>Sin volante médico</li><li>Factura para tu seguro</li><li>Fisioterapeutas colegiados</li></ul>
+    </div>
+    <figure class="foto-portada">
+      <img src="img/portada.jpg" width="1400" height="934" alt="Un fisioterapeuta trabaja la rodilla de un paciente tumbado en la camilla">
+      <div class="hueco"><small>Primer hueco libre</small><b id="primer-hueco">—</b><a href="#cita">Reservar</a></div>
+    </figure>
+  </div>
+</section>
+
+<section class="seccion blanca" id="tratamos">
+  <div class="env">
+    <div class="cab-sec"><h2>Qué tratamos</h2><p>Si no ves lo tuyo, pregúntanos: te decimos con sinceridad si te podemos ayudar.</p></div>
+    <div class="tratamos">
+      <div class="grupo"><h3>Dolor</h3><ul><li>Espalda y lumbares</li><li>Cuello y cervicales</li><li>Hombro</li><li>Cabeza y mandíbula</li></ul></div>
+      <div class="grupo"><h3>Lesiones</h3><ul><li>Esguinces</li><li>Tendinitis</li><li>Roturas de fibras</li><li>Rodilla y tobillo</li></ul></div>
+      <div class="grupo"><h3>Recuperación</h3><ul><li>Después de una operación</li><li>Después de una fractura</li><li>Prótesis de rodilla y cadera</li></ul></div>
+      <div class="grupo"><h3>Especialidades</h3><ul><li>Suelo pélvico</li><li>Embarazo y posparto</li><li>Fisioterapia deportiva</li><li>Vendaje neuromuscular</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="como">
+  <div class="env como">
+    <div class="como-cab">
+      <h2>Cómo trabajamos</h2>
+      <p>Sin máquinas para rellenar la hora ni pacientes en cadena: una persona, cincuenta minutos y un plan.</p>
+      <a class="btn" href="#cita">Pedir la primera visita</a>
+    </div>
+    <div>
+      <div class="paso-t"><div><span class="num">PASO 1</span><h3>Valoración</h3><p>Te escuchamos, te exploramos y te explicamos qué pasa y qué vamos a hacer, con palabras normales.</p></div><img src="img/valoracion.jpg" width="1000" height="638" loading="lazy" alt="Una fisioterapeuta explica con un modelo de pelvis"></div>
+      <div class="paso-t"><div><span class="num">PASO 2</span><h3>Tratamiento</h3><p>Terapia manual y ejercicio, y si hace falta, punción seca o vendaje. Siempre con el mismo fisio.</p></div><img src="img/manual.jpg" width="1000" height="668" loading="lazy" alt="Masaje en el gemelo de una paciente tumbada en la camilla"></div>
+      <div class="paso-t"><div><span class="num">PASO 3</span><h3>Tu pauta para casa</h3><p>Te llevas los ejercicios en el móvil, con vídeo, para no perder entre sesiones lo que ganas en la camilla.</p></div><img src="img/ejercicio.jpg" width="1000" height="668" loading="lazy" alt="Estiramiento de la pierna con una banda elástica en la camilla"></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion blanca" id="tarifas">
+  <div class="env">
+    <div class="cab-sec"><h2>Tarifas</h2><p>Sin sorpresas: el precio es el de la sesión, dure lo que dure la explicación.</p></div>
+    <div class="tarifas-grid">
+      <div>
+        <div class="tarifas">
+          <div class="tarifa"><b>Primera visita</b><small>Valoración y tratamiento · 60 min</small><span class="p">50 €</span></div>
+          <div class="tarifa"><b>Sesión de fisioterapia</b><small>50 min</small><span class="p">40 €</span></div>
+          <div class="tarifa destacada"><b>Bono de 5 sesiones</b><small>Sale a 36 € la sesión</small><span class="p">180 €<small>Ahorras 20 €</small></span></div>
+          <div class="tarifa"><b>Suelo pélvico</b><small>60 min</small><span class="p">50 €</span></div>
+          <div class="tarifa"><b>A domicilio</b><small>Oviedo · 60 min</small><span class="p">55 €</span></div>
+        </div>
+        <p class="nota"><b>Muestra</b><span>Precios de ejemplo. En tu web, tus servicios y tus precios, y cada uno con su botón para pedir cita.</span></p>
+      </div>
+      <div class="equipo">
+        <div class="persona"><h3>Lucía Fernández</h3><p>Fisioterapeuta. Suelo pélvico, embarazo y posparto.</p><small>Colegiada n.º 0000 (número de ejemplo)</small></div>
+        <div class="persona"><h3>Pablo Menéndez</h3><p>Fisioterapeuta. Deporte, rodilla y hombro.</p><small>Colegiado n.º 0000 (número de ejemplo)</small></div>
+        <figure><img src="img/vendaje.jpg" width="1000" height="630" loading="lazy" alt="Una fisioterapeuta coloca un vendaje neuromuscular en la rodilla"><figcaption>Vendaje neuromuscular.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion cita" id="cita">
+  <div class="env cita-grid">
+    <div class="cita-txt">
+      <h2>Pide tu cita</h2>
+      <p>Elige qué necesitas, el día y la hora. Te confirmamos al momento y te recordamos la cita el día antes.</p>
+      <p>¿Prefieres hablar con alguien?</p>
+      <a class="btn btn-sec" href="#" data-demo="whatsapp">Escríbenos por WhatsApp</a>
+    </div>
+    <div class="tarjeta" id="tarjeta">
+      <div id="pasos">
+        <fieldset><legend><span>1</span>¿Qué necesitas?</legend>
+          <div class="servicios" id="servicios">
+            <label class="serv"><input type="radio" name="serv" value="0" checked><span><b>Primera visita</b><small>60 min · 50 €</small></span></label>
+            <label class="serv"><input type="radio" name="serv" value="1"><span><b>Sesión</b><small>50 min · 40 €</small></span></label>
+            <label class="serv"><input type="radio" name="serv" value="2"><span><b>Suelo pélvico</b><small>60 min · 50 €</small></span></label>
+            <label class="serv"><input type="radio" name="serv" value="3"><span><b>A domicilio</b><small>60 min · 55 €</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend><span>2</span>Elige día</legend><div class="dias" id="dias"></div></fieldset>
+        <fieldset><legend><span>3</span>Elige hora</legend><div class="horas" id="horas"></div></fieldset>
+        <fieldset><legend><span>4</span>Tus datos</legend>
+          <form class="datos" id="f-cita" novalidate>
+            <p class="resumen" id="resumen">Elige día y hora.</p>
+            <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name"></div>
+            <div class="campo"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel"></div>
+            <div class="campo ancho"><label for="motivo">¿Qué te pasa? <span style="font-weight:400">(opcional)</span></label><textarea id="motivo" name="motivo" placeholder="Por ejemplo: me duele el hombro al levantar el brazo desde hace un mes."></textarea></div>
+            <label class="check"><input type="checkbox" name="privacidad"> He leído la política de privacidad y acepto que usen mis datos para gestionar la cita.</label>
+            <p class="aviso" id="aviso-cita" role="alert"></p>
+            <button class="btn" type="submit">Confirmar cita</button>
+          </form>
+        </fieldset>
+      </div>
+      <div class="ok" id="ok" hidden>
+        <h3>Cita confirmada</h3>
+        <p id="ok-texto"></p>
+        <p class="nota"><b>Muestra</b><span>Aquí no se reserva nada. En tu web, la cita entra en tu agenda (Google Calendar u otra) y el paciente recibe la confirmación y un recordatorio.</span></p>
+        <button class="btn btn-sec" type="button" id="otra" style="margin-top:16px">Pedir otra cita</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="env">
+    <div class="cab-sec"><h2>Lo que dicen</h2><p>Opiniones de ejemplo. En tu web saldrían las tuyas de Google.</p></div>
+    <div class="opiniones">
+      <figure class="opinion"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>Llevaba meses con la lumbar. En la primera visita entendí por fin qué me pasaba, y con los ejercicios en casa noto la diferencia.</blockquote><figcaption>Rocío M. · Google</figcaption></figure>
+      <figure class="opinion"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>Me operé de la rodilla y Pablo me tuvo corriendo antes de lo que pensaba. Siempre puntual.</blockquote><figcaption>Daniel F. · Google</figcaption></figure>
+      <figure class="opinion"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>Fui por el suelo pélvico después del parto. Lucía explica todo con mucha paciencia.</blockquote><figcaption>Andrea L. · Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="seccion blanca" id="preguntas">
+  <div class="env">
+    <div class="cab-sec"><h2>Preguntas</h2></div>
+    <div class="preguntas">
+      <details><summary>¿Necesito volante del médico?</summary><p>No. Puedes venir directamente. Si tienes informes o pruebas, tráelos a la primera visita.</p></details>
+      <details><summary>¿Qué ropa traigo?</summary><p>Ropa cómoda. Si es la rodilla o el tobillo, mejor un pantalón corto.</p></details>
+      <details><summary>¿Cuánto dura la sesión?</summary><p>Cincuenta minutos, toda con tu fisio. La primera visita, una hora.</p></details>
+      <details><summary>¿Trabajáis con seguros?</summary><p>Te damos factura para que tu seguro te lo devuelva, si tu póliza lo cubre. Pregúntanos por tu compañía.</p></details>
+      <details><summary>¿Puedo cambiar o anular la cita?</summary><p>Sí, hasta 24 horas antes, desde el enlace del recordatorio o por WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="contacto">
+  <div class="env contacto-grid">
+    <div>
+      <div class="cab-sec" style="margin-bottom:18px"><h2>Horario</h2></div>
+      <p class="estado" data-estado><i></i><span>Abierto</span></p>
+      <table class="tabla">
+        <tr data-d="1"><th>Lunes</th><td>9:00–14:00 · 16:00–21:00</td></tr>
+        <tr data-d="2"><th>Martes</th><td>9:00–14:00 · 16:00–21:00</td></tr>
+        <tr data-d="3"><th>Miércoles</th><td>9:00–14:00 · 16:00–21:00</td></tr>
+        <tr data-d="4"><th>Jueves</th><td>9:00–14:00 · 16:00–21:00</td></tr>
+        <tr data-d="5"><th>Viernes</th><td>9:00–14:00 · 16:00–21:00</td></tr>
+        <tr data-d="6"><th>Sábado</th><td>9:00–14:00</td></tr>
+        <tr data-d="0"><th>Domingo</th><td>Cerrado</td></tr>
+      </table>
+      <p><b>Centro de Oviedo</b>, a cinco minutos andando de la plaza de la Escandalera. Planta baja, sin escaleras.</p>
+      <div class="botones"><a class="btn" href="#" data-demo="llamar">Llamar al 985 000 000</a><a class="btn btn-sec" href="#" data-demo="llegar">Cómo llegar</a></div>
+      <p class="legal-sanitario">Centro sanitario autorizado por el Principado de Asturias. N.º de registro: 0000 (número de ejemplo).</p>
+    </div>
+    <div class="mapa" id="mapa">
+      <div>
+        <button class="btn" type="button" id="cargar-mapa">Ver el mapa</button>
+        <p>El mapa de Google se carga al tocarlo. Así la web no pone cookies de Google a quien no lo abre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="env">
+    <div class="pie">
+      <a class="marca" href="#inicio"><b>pauta<i>.</i></b></a>
+      <nav aria-label="Legal"><a href="#" data-demo="legal">Aviso legal</a><a href="#" data-demo="legal">Privacidad</a><a href="#" data-demo="legal">Cookies</a><a href="#" data-demo="redes">Instagram</a></nav>
+    </div>
+    <details class="creditos"><summary>Créditos de las fotos</summary><!--CREDITOS--><ul><li><a href="https://commons.wikimedia.org/wiki/File%3APhysiotherapist_working_examining_treating_injured_leg_of_male_patient.jpg" rel="noopener">Physiotherapist working examining treating injured leg of male patient</a>, de Shixart1985 · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3APhysiotherapist_explaining_pelvic_floor.jpg" rel="noopener">Physiotherapist explaining pelvic floor</a>, de MelConfidentiel · <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3APhysiotherapist_making_the_massage_of_tense_calf.jpg" rel="noopener">Physiotherapist making the massage of tense calf</a>, de Shixart1985 · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3ALeg_treatment_in_physiatry_closeup._Physiotherapist_working_examining_treating.jpg" rel="noopener">Leg treatment in physiatry closeup. Physiotherapist working examining treating</a>, de Shixart1985 · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AKineziologinis_teipavimas.jpg" rel="noopener">Kineziologinis teipavimas</a>, de Jackfruitlove · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li></ul><p>Fotos de Wikimedia Commons, recortadas y reducidas para la web. Se usan con su licencia; en la web real irían las fotos del negocio.</p><!--/CREDITOS--></details>
+    <p class="firma">Web de muestra hecha por Cristian Petre. Pauta no existe: es un ejemplo con datos inventados.</p>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Acciones rápidas"><a href="#" data-demo="llamar">Llamar</a><a class="prin" href="#cita">Pedir cita</a><a href="#" data-demo="whatsapp">WhatsApp</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var MSG = {
+    llamar: 'este botón llama directamente a tu teléfono. Aquí el número es de ejemplo.',
+    whatsapp: 'este botón abre WhatsApp con un mensaje ya escrito: «Hola, quería pedir cita…».',
+    llegar: 'este botón abre Google Maps con la ruta hasta la clínica.',
+    redes: 'aquí van tus perfiles de Instagram y Facebook.',
+    legal: 'aviso legal, privacidad y cookies adaptados a tu negocio. En salud, con el cuidado que piden los datos de pacientes.'
+  };
+  var toast = document.getElementById('toast'), tt;
+  function aviso(t){ toast.innerHTML = '<b>En tu web:</b> ' + t; toast.classList.add('ver'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('ver'); }, 5200); }
+  document.addEventListener('click', function(e){ var a = e.target.closest('[data-demo]'); if(!a) return; e.preventDefault(); aviso(MSG[a.dataset.demo] || ''); });
+
+  function madrid(){ return new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'})); }
+  function hm(x){ x = x % 1440; return Math.floor(x/60) + ':' + String(x%60).padStart(2,'0'); }
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+  // Horario (minutos desde las 0:00; 0 = domingo)
+  var H = {0:[], 1:[[540,840],[960,1260]], 2:[[540,840],[960,1260]], 3:[[540,840],[960,1260]], 4:[[540,840],[960,1260]], 5:[[540,840],[960,1260]], 6:[[540,840]]};
+  function estado(){
+    var n = madrid(), d = n.getDay(), m = n.getHours()*60 + n.getMinutes(), i, r;
+    for(i=0;i<H[d].length;i++){ r = H[d][i]; if(m >= r[0] && m < r[1]) return {si:true, t:'Abierto ahora · hasta las ' + hm(r[1])}; }
+    for(var k=0;k<8;k++){ var dd=(d+k)%7; for(i=0;i<H[dd].length;i++){ r=H[dd][i]; if(k===0 && r[0]<=m) continue;
+      return {si:false, t:'Cerrado · abrimos ' + (k===0?'hoy':k===1?'mañana':'el ' + DIAS[dd]) + ' a las ' + hm(r[0])}; } }
+    return {si:false, t:'Cerrado'};
+  }
+  function pinta(){
+    var e = estado();
+    document.querySelectorAll('[data-estado]').forEach(function(el){ el.classList.toggle('si', e.si); el.classList.toggle('no', !e.si); el.querySelector('span').textContent = e.t; });
+    var hoy = madrid().getDay();
+    document.querySelectorAll('.tabla tr[data-d]').forEach(function(tr){ tr.classList.toggle('hoy', +tr.dataset.d === hoy); });
+  }
+  pinta(); setInterval(pinta, 60000);
+
+  // Agenda inventada pero estable: los huecos ocupados dependen solo del día y la hora
+  var SERV = [{n:'Primera visita', p:50}, {n:'Sesión de fisioterapia', p:40}, {n:'Suelo pélvico', p:50}, {n:'Fisioterapia a domicilio', p:55}];
+  function horasDe(d){ var w = d.getDay(); if(w === 0) return []; var h = [9,10,11,12,13]; return w === 6 ? h : h.concat([16,17,18,19,20]); }
+  function libre(d, h){
+    var n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+    if(((n*3 + h*7) % 5) === 0 || ((n + h) % 4) === 1) return false;
+    var a = madrid(); if(d.toDateString() === a.toDateString() && h*60 <= a.getHours()*60 + a.getMinutes() + 60) return false;
+    return true;
+  }
+  function libresDe(d){ return horasDe(d).filter(function(h){ return libre(d, h); }); }
+  var dias = [], base = madrid(); base.setHours(0,0,0,0);
+  for(var i=0; dias.length < 12 && i < 30; i++){ var d = new Date(base); d.setDate(base.getDate() + i); if(libresDe(d).length) dias.push(d); }
+  function cuando(d, h){
+    var hoy = madrid(); hoy.setHours(0,0,0,0);
+    var k = Math.round((d - hoy) / 864e5);
+    var dia = k === 0 ? 'hoy' : k === 1 ? 'mañana' : 'el ' + DIAS[d.getDay()] + ' ' + d.getDate();
+    return dia + ' a las ' + h + ':00';
+  }
+  document.getElementById('primer-hueco').textContent = dias.length ? cuando(dias[0], libresDe(dias[0])[0]).replace(/^./, function(c){ return c.toUpperCase(); }) : 'Llámanos';
+
+  var elDias = document.getElementById('dias'), elHoras = document.getElementById('horas'), resumen = document.getElementById('resumen');
+  var sel = {dia: 0, hora: null};
+  function servicio(){ return +document.querySelector('input[name=serv]:checked').value; }
+  function fisio(h){ return servicio() === 2 ? 'Lucía' : (h % 2 ? 'Pablo' : 'Lucía'); }
+  function pintaDias(){
+    elDias.innerHTML = dias.map(function(d, i){
+      return '<button type="button" class="dia" aria-pressed="' + (i === sel.dia) + '" data-i="' + i + '"><small>' + d.toLocaleDateString('es-ES', {weekday:'short'}).replace('.', '') + '</small><b>' + d.getDate() + '</b><small>' + d.toLocaleDateString('es-ES', {month:'short'}).replace('.', '') + '</small></button>';
+    }).join('');
+  }
+  function pintaHoras(){
+    var d = dias[sel.dia];
+    if(!d){ elHoras.innerHTML = '<p class="sin-horas">No quedan huecos en los próximos días. Llámanos.</p>'; return; }
+    elHoras.innerHTML = horasDe(d).map(function(h){
+      var ok = libre(d, h);
+      return '<button type="button" class="hora" data-h="' + h + '"' + (ok ? '' : ' disabled aria-label="' + h + ':00, ocupado"') + ' aria-pressed="' + (sel.hora === h) + '">' + h + ':00</button>';
+    }).join('');
+  }
+  function pintaResumen(){
+    if(sel.hora === null){ resumen.textContent = 'Elige día y hora.'; return; }
+    var s = SERV[servicio()];
+    resumen.textContent = s.n + ' · ' + cuando(dias[sel.dia], sel.hora) + ' · con ' + fisio(sel.hora) + ' · ' + s.p + ' €';
+  }
+  elDias.addEventListener('click', function(e){ var b = e.target.closest('.dia'); if(!b) return; sel.dia = +b.dataset.i; sel.hora = null; pintaDias(); pintaHoras(); pintaResumen(); });
+  elHoras.addEventListener('click', function(e){ var b = e.target.closest('.hora'); if(!b || b.disabled) return; sel.hora = +b.dataset.h; pintaHoras(); pintaResumen(); });
+  document.getElementById('servicios').addEventListener('change', pintaResumen);
+  pintaDias(); pintaHoras(); pintaResumen();
+
+  var f = document.getElementById('f-cita'), m = document.getElementById('aviso-cita');
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); m.textContent = '';
+    if(sel.hora === null){ m.textContent = 'Elige una hora libre.'; return; }
+    if(!f.nombre.value.trim()){ m.textContent = 'Falta tu nombre.'; f.nombre.focus(); return; }
+    if(f.telefono.value.replace(/\D/g,'').length < 9){ m.textContent = 'Revisa el teléfono: faltan números.'; f.telefono.focus(); return; }
+    if(!f.privacidad.checked){ m.textContent = 'Marca la casilla de privacidad para seguir.'; return; }
+    var s = SERV[servicio()];
+    document.getElementById('ok-texto').textContent = s.n + ' con ' + fisio(sel.hora) + ', ' + cuando(dias[sel.dia], sel.hora) + '. Te esperamos, ' + f.nombre.value.trim() + '. El día antes te mandamos un recordatorio.';
+    document.getElementById('pasos').hidden = true; document.getElementById('ok').hidden = false;
+  });
+  document.getElementById('otra').addEventListener('click', function(){ f.reset(); sel.hora = null; pintaHoras(); pintaResumen(); document.getElementById('pasos').hidden = false; document.getElementById('ok').hidden = true; });
+
+  document.getElementById('cargar-mapa').addEventListener('click', function(){
+    document.getElementById('mapa').innerHTML = '<iframe title="Mapa del centro de Oviedo" src="https://maps.google.com/maps?q=Plaza%20de%20la%20Escandalera%2C%20Oviedo&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+  });
+})();
+</script>
+</body>
+</html>

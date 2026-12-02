@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sidrería Les Mazanes · Nava (web de muestra)</title>
+<meta name="description" content="Web de muestra de una sidrería inventada: carta, reservas, horario y cómo llegar, pensada para el móvil.">
+<meta name="theme-color" content="#1d3a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--botella:#1d3a2b;--botella-2:#264a39;--papel:#f6f0e4;--papel-2:#ece3d1;--tinta:#1c1b17;--gris:#5f5a4f;--linea:#d6cab3;--manzana:#c2362b;--manzana-2:#a32b22;--oro:#e3b641;--max:1180px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
+.env{max-width:var(--max);margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--manzana);color:#fff;font:700 16px Figtree,sans-serif;text-decoration:none;border:2px solid var(--manzana);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--manzana-2);border-color:var(--manzana-2)}
+.btn-sec{background:transparent;color:inherit;border-color:currentColor}
+.btn-sec:hover{background:rgba(255,255,255,.08);border-color:currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+
+/* Aviso de muestra */
+.muestra{background:#14110d;color:#efe7d6;font-size:13.5px;line-height:1.4;padding:9px 20px;text-align:center}
+.muestra a{color:var(--oro);font-weight:600}
+
+/* Cabecera */
+.cab{background:var(--papel);border-bottom:1px solid var(--linea)}
+.cab-in{display:flex;align-items:center;gap:20px;min-height:68px}
+.marca{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.marca-n{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:25px;letter-spacing:-.035em;color:var(--botella)}
+.marca-s{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin-top:5px;font-weight:700}
+.nav{display:none;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;padding:12px 0}
+.nav a:hover{color:var(--manzana)}
+.cab .btn{margin-left:auto;min-height:42px;padding:0 18px;font-size:15px}
+@media(min-width:860px){.nav{display:flex}.cab .btn{margin-left:0}}
+
+/* Portada */
+.portada{position:relative;background:var(--botella);color:var(--papel);overflow:hidden}
+.portada h1{font-size:clamp(44px,8.6vw,88px)}
+.entradilla{font-size:clamp(17px,2vw,19px);color:rgba(246,240,228,.88);max-width:36ch;margin:20px 0 26px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.datos{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:rgba(246,240,228,.8)}
+.datos b{color:var(--papel)}
+.portada-foto{margin:0}
+.portada-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.portada-foto figcaption{position:absolute;right:10px;top:10px;z-index:2;font-size:11.5px;background:rgba(20,17,13,.6);color:#efe7d6;padding:3px 9px;border-radius:999px}
+.estado{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:600;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2);padding:6px 13px;border-radius:999px;margin:0 0 18px}
+.estado i{width:9px;height:9px;border-radius:50%;background:#aaa;flex:none}
+.estado.si i{background:#5fd38a;box-shadow:0 0 0 4px rgba(95,211,138,.2)}
+.estado.no i{background:#f0857a}
+.estado.claro{background:#fffaf0;border-color:var(--linea);color:var(--tinta)}
+@media(max-width:859px){
+  .portada{min-height:min(84svh,740px);display:flex;align-items:flex-end}
+  .portada-foto{position:absolute;inset:0}
+  .portada-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,28,21,.05) 0%,rgba(14,28,21,.3) 35%,rgba(14,28,21,.93) 74%)}
+  .portada-txt{position:relative;z-index:1;padding:120px 20px 34px}
+}
+@media(min-width:860px){
+  .portada{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);min-height:660px}
+  .portada-txt{align-self:center;padding:72px 56px 72px max(20px,calc((100vw - var(--max))/2 + 20px))}
+  .portada-foto{position:relative}
+  .portada-foto img{position:absolute;inset:0}
+}
+
+/* Secciones */
+.seccion{padding:76px 0}
+.titulo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin-bottom:28px}
+.titulo h2{font-size:clamp(38px,6vw,62px);color:var(--botella)}
+.titulo p{max-width:44ch;color:var(--gris);margin:0}
+.nota{display:flex;gap:10px;align-items:flex-start;border:1.5px dashed #b6a587;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:#4b453a;background:rgba(255,255,255,.4);margin:22px 0 0}
+.nota b{flex:none;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:#14110d;color:#f6f0e4;padding:4px 7px;border-radius:6px;margin-top:1px}
+
+/* Carta */
+.menu-dia{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;background:var(--botella);color:var(--papel);padding:16px 20px;border-radius:14px;margin-bottom:30px}
+.menu-dia b{font-family:"Bricolage Grotesque",sans-serif;font-size:23px;letter-spacing:-.01em}
+.menu-dia span{color:rgba(246,240,228,.85)}
+.carta-grid{display:grid;gap:30px;grid-template-columns:minmax(0,1fr)}
+.fotos{display:grid;grid-auto-flow:column;grid-auto-columns:74%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.fotos::-webkit-scrollbar{display:none}
+.fotos figure{margin:0;scroll-snap-align:start;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--papel-2)}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.fotos figcaption{position:absolute;left:10px;bottom:10px;background:rgba(20,17,13,.8);color:#f6f0e4;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px}
+@media(min-width:900px){
+  .carta-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:52px;align-items:start}
+  .fotos{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto;overflow:visible;margin:0;padding:0;position:sticky;top:24px}
+  .fotos figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
+}
+.pestanas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:6px}
+.pestanas::-webkit-scrollbar{display:none}
+.pestanas button{flex:none;min-height:44px;padding:0 17px;border-radius:999px;border:1.5px solid var(--linea);background:transparent;font:600 15px Figtree,sans-serif;color:var(--tinta);cursor:pointer}
+.pestanas button[aria-selected=true]{background:var(--botella);border-color:var(--botella);color:var(--papel)}
+.alerg{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;margin:8px 0 2px;cursor:pointer;min-height:44px}
+.alerg input{width:20px;height:20px;accent-color:var(--botella);margin:0}
+.platos{list-style:none;margin:0;padding:0}
+.platos li{padding:14px 0;border-bottom:1px dashed var(--linea)}
+.fila{display:flex;align-items:baseline;gap:10px}
+.fila .n{font-weight:700;font-size:18px}
+.fila .pt{flex:1;min-width:16px;border-bottom:2px dotted var(--linea);transform:translateY(-5px)}
+.fila .p{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;color:var(--botella);white-space:nowrap}
+.platos small{display:block;color:var(--gris);font-size:15px;margin-top:2px}
+.platos .al{display:none;color:var(--manzana-2);font-weight:600;font-size:13.5px}
+.ver-al .platos .al{display:block}
+
+/* La casa */
+.casa{background:var(--botella);color:var(--papel)}
+.casa-grid{display:grid;gap:30px;align-items:center}
+.casa figure{margin:0}
+.casa img{border-radius:16px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.casa figcaption{font-size:13px;color:rgba(246,240,228,.65);padding-top:9px}
+.casa h2{font-size:clamp(36px,5.4vw,58px);margin-bottom:22px}
+.casa p{color:rgba(246,240,228,.87);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}
+.chips li{border:1px solid rgba(246,240,228,.32);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:600}
+@media(min-width:900px){.casa-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}}
+
+/* Reservas */
+.reserva-grid{display:grid;gap:30px}
+@media(min-width:900px){.reserva-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:52px;align-items:start}}
+.form{background:#fffaf0;border:1px solid var(--linea);border-radius:18px;padding:22px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.campo{display:grid;gap:6px;grid-column:span 2;min-width:0}
+.campo.mitad{grid-column:span 1}
+label{font-weight:600;font-size:14.5px}
+input,select,textarea{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border:1.5px solid var(--linea);border-radius:10px;background:#fff;color:var(--tinta);width:100%;min-width:0}
+select:disabled{background:#f1ece2;color:#8a8375}
+textarea{min-height:84px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;grid-column:span 2;line-height:1.4}
+.check input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--botella)}
+.form .btn{grid-column:span 2;width:100%}
+.aviso-form{grid-column:span 2;color:var(--manzana-2);font-weight:600;font-size:14.5px;margin:0}
+.aviso-form:empty{display:none}
+.ok{background:var(--botella);color:var(--papel);border-radius:18px;padding:26px 22px}
+.ok h3{font-size:30px;margin-bottom:12px}
+.ok .nota{background:rgba(255,255,255,.08);color:rgba(246,240,228,.9);border-color:rgba(246,240,228,.4)}
+.ok .nota b{background:var(--oro);color:#14110d}
+.ok .btn{margin-top:18px}
+.lateral h3{font-size:26px;color:var(--botella);margin-bottom:10px}
+.lateral p{color:var(--gris)}
+.lateral .btn{width:100%;margin-top:10px}
+.lateral .btn-sec{color:var(--botella)}
+
+/* Horario y mapa */
+.horario{background:var(--papel-2)}
+.horario-grid{display:grid;gap:30px}
+@media(min-width:900px){.horario-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:52px}}
+.tabla{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+.tabla th{text-align:left;font-weight:600;padding:12px 0;border-bottom:1px solid var(--linea);width:40%}
+.tabla td{padding:12px 0;border-bottom:1px solid var(--linea)}
+.tabla tr.hoy th,.tabla tr.hoy td{color:var(--manzana-2);font-weight:700}
+.tabla tr.hoy th::after{content:" · hoy"}
+.dir{font-size:18px;margin:22px 0 6px;font-weight:600}
+.dir + p{color:var(--gris)}
+.mapa{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;border:1px solid var(--linea);background-color:#e6dcc8;background-image:linear-gradient(rgba(29,58,43,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,58,43,.07) 1px,transparent 1px),linear-gradient(115deg,transparent 46%,rgba(255,255,255,.75) 46%,rgba(255,255,255,.75) 50%,transparent 50%),linear-gradient(20deg,transparent 60%,rgba(255,255,255,.6) 60%,rgba(255,255,255,.6) 63%,transparent 63%);background-size:28px 28px,28px 28px,100% 100%,100% 100%;display:grid;place-items:center;text-align:center;padding:20px}
+.mapa .pin{width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--manzana);transform:rotate(-45deg);margin:0 auto 14px;box-shadow:0 0 0 6px rgba(194,54,43,.18)}
+.mapa p{font-size:14px;color:#4b453a;max-width:30ch;margin:12px auto 0}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa .btn{min-height:44px}
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.botones .btn-sec{color:var(--botella)}
+
+/* Reseñas */
+.resenas{display:grid;gap:16px}
+@media(min-width:900px){.resenas{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}}
+.resena{background:#fffaf0;border:1px solid var(--linea);border-radius:16px;padding:22px;margin:0}
+.resena:first-child{background:var(--botella);color:var(--papel);border-color:var(--botella)}
+.resena:first-child blockquote{font-size:21px}
+.resena:first-child figcaption{color:rgba(246,240,228,.75)}
+.estrellas{color:var(--oro);letter-spacing:3px;font-size:17px}
+.resena blockquote{margin:10px 0 14px;font-size:17px;line-height:1.45}
+.resena figcaption{font-size:14px;color:var(--gris)}
+
+/* Pie */
+footer{background:#14110d;color:#d9d0bf;padding:50px 0 120px;font-size:15px}
+@media(min-width:860px){footer{padding-bottom:44px}}
+.pie{display:grid;gap:26px}
+@media(min-width:860px){.pie{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+footer .marca-n{color:var(--papel)}
+footer p{margin:0 0 6px}
+footer a{color:#f6f0e4}
+.pie h3{font-family:Figtree,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a89f8e;margin-bottom:10px;font-weight:700}
+.creditos{margin-top:30px;border-top:1px solid #2e2921;padding-top:18px;font-size:13px;color:#a89f8e}
+.creditos summary{cursor:pointer;font-weight:600;color:#d9d0bf;padding:12px 0}
+.creditos ul{padding-left:18px;margin:10px 0}
+.creditos li{margin:4px 0;overflow-wrap:anywhere}
+.creditos a{color:#d9d0bf}
+.firma{margin-top:16px;font-size:13px;color:#a89f8e}
+
+/* Barra fija en el móvil y aviso */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--papel);border-top:1px solid var(--linea);box-shadow:0 -6px 20px rgba(20,17,13,.08)}
+.barra a{min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;border:1.5px solid var(--botella);color:var(--botella)}
+.barra a.prin{background:var(--manzana);border-color:var(--manzana);color:#fff}
+@media(min-width:860px){.barra{display:none}}
+.toast{position:fixed;left:50%;bottom:88px;z-index:60;width:min(92vw,470px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#14110d;color:#f6f0e4;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45;box-shadow:0 14px 40px rgba(0,0,0,.32);transition:opacity .2s,transform .2s}
+.toast.ver{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--oro)}
+@media(min-width:860px){.toast{bottom:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="muestra">Web de muestra · <b>Les Mazanes</b> es una sidrería inventada para enseñar cómo quedaría la web de tu negocio. <a href="../index.html">Ver las 3 muestras</a></div>
+
+<header class="cab">
+  <div class="env cab-in">
+    <a class="marca" href="#inicio" aria-label="Sidrería Les Mazanes, inicio"><span class="marca-n">Les Mazanes</span><span class="marca-s">Sidrería · Nava</span></a>
+    <nav class="nav" aria-label="Secciones"><a href="#carta">Carta</a><a href="#reservar">Reservar</a><a href="#horario">Horario</a><a href="#horario">Cómo llegar</a></nav>
+    <a class="btn" href="#" data-demo="llamar">Llamar</a>
+  </div>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="portada-txt">
+    <p class="estado" data-estado><i></i><span>Abierto</span></p>
+    <h1>Sidra bien escanciada y cocina de casa.</h1>
+    <p class="entradilla">Sidrería en Nava, en plena comarca de la sidra. Fabada, cachopo y producto de aquí, con sidra natural de los llagares de alrededor.</p>
+    <div class="acciones"><a class="btn" href="#reservar">Reservar mesa</a><a class="btn btn-sec" href="#carta">Ver la carta</a></div>
+    <ul class="datos"><li><b>Menú del día</b> 14 €, de martes a viernes</li><li><b>Comedor</b> para grupos de hasta 40</li></ul>
+  </div>
+  <figure class="portada-foto">
+    <img src="img/escanciado.jpg" width="768" height="1376" alt="Un camarero escancia sidra: la botella en alto y el vaso abajo, en un comedor de piedra y madera">
+    <figcaption>Imagen creada con IA para esta muestra</figcaption>
+  </figure>
+</section>
+
+<section class="seccion" id="carta">
+  <div class="env">
+    <div class="titulo">
+      <h2>La carta</h2>
+      <p>Cocina asturiana de toda la vida: raciones para compartir en el centro de la mesa o platos para uno.</p>
+    </div>
+    <div class="menu-dia"><b>Menú del día · 14 €</b><span>De martes a viernes al mediodía. Primero, segundo, postre, pan y bebida.</span></div>
+    <div class="carta-grid">
+      <div class="fotos" aria-label="Fotos de algunos platos">
+        <figure><img src="img/fabada.jpg" width="900" height="600" loading="lazy" alt="Fabada asturiana en cazuela de barro, con chorizo, morcilla y tocino"><figcaption>Fabada con su compango</figcaption></figure>
+        <figure><img src="img/cachopo.jpg" width="768" height="768" loading="lazy" alt="Cachopo con patatas fritas y pimientos rojos sobre una mesa de madera"><figcaption>Cachopo</figcaption></figure>
+        <figure><img src="img/chorizo.jpg" width="900" height="602" loading="lazy" alt="Chorizo a la sidra en cazuela de barro"><figcaption>Chorizo a la sidra</figcaption></figure>
+        <figure><img src="img/queso.jpg" width="900" height="676" loading="lazy" alt="Cuñas de queso azul asturiano sobre pizarra"><figcaption>Quesos de aquí</figcaption></figure>
+      </div>
+      <div class="carta-lista">
+        <div class="pestanas" role="tablist" aria-label="Partes de la carta">
+          <button role="tab" aria-selected="true" aria-controls="p-compartir">Para compartir</button>
+          <button role="tab" aria-selected="false" aria-controls="p-platos">Platos</button>
+          <button role="tab" aria-selected="false" aria-controls="p-postres">Postres</button>
+          <button role="tab" aria-selected="false" aria-controls="p-bebida">Sidra y bebida</button>
+        </div>
+        <label class="alerg"><input type="checkbox" id="ver-al"> Ver alérgenos</label>
+        <div class="panel" id="p-compartir" role="tabpanel">
+          <ul class="platos">
+            <li><div class="fila"><span class="n">Chorizo a la sidra</span><span class="pt"></span><span class="p">9 €</span></div><small>En cazuela de barro.</small><small class="al">Alérgenos: sulfitos</small></li>
+            <li><div class="fila"><span class="n">Tabla de quesos asturianos</span><span class="pt"></span><span class="p">15 €</span></div><small>Cabrales, Gamonéu, Afuega'l pitu y Casín, con membrillo y nueces.</small><small class="al">Alérgenos: leche, frutos de cáscara</small></li>
+            <li><div class="fila"><span class="n">Croquetas caseras de jamón</span><span class="pt"></span><span class="p">10 €</span></div><small>Ocho unidades.</small><small class="al">Alérgenos: gluten, huevo, leche</small></li>
+            <li><div class="fila"><span class="n">Tortos de maíz con picadillo</span><span class="pt"></span><span class="p">12 €</span></div><small>Con huevo frito.</small><small class="al">Alérgenos: huevo</small></li>
+            <li><div class="fila"><span class="n">Pixín rebozado</span><span class="pt"></span><span class="p">18 €</span></div><small>Rape del Cantábrico, con limón.</small><small class="al">Alérgenos: pescado, gluten, huevo</small></li>
+          </ul>
+        </div>
+        <div class="panel" id="p-platos" role="tabpanel" hidden>
+          <ul class="platos">
+            <li><div class="fila"><span class="n">Fabada asturiana</span><span class="pt"></span><span class="p">16 €</span></div><small>Con su compango: chorizo, morcilla y tocino.</small><small class="al">Alérgenos: puede contener trazas de gluten</small></li>
+            <li><div class="fila"><span class="n">Cachopo de ternera asturiana</span><span class="pt"></span><span class="p">26 €</span></div><small>Relleno de jamón y queso, con patatas y pimientos. Para dos.</small><small class="al">Alérgenos: gluten, huevo, leche</small></li>
+            <li><div class="fila"><span class="n">Pote asturiano</span><span class="pt"></span><span class="p">14 €</span></div><small>Berza, patata y compango, como en casa.</small><small class="al">Alérgenos: no contiene los 14 principales</small></li>
+            <li><div class="fila"><span class="n">Merluza a la sidra</span><span class="pt"></span><span class="p">19 €</span></div><small>Con almejas y patata panadera.</small><small class="al">Alérgenos: pescado, moluscos, sulfitos</small></li>
+            <li><div class="fila"><span class="n">Escalopines al Cabrales</span><span class="pt"></span><span class="p">17 €</span></div><small>Ternera con salsa de queso azul.</small><small class="al">Alérgenos: gluten, leche</small></li>
+          </ul>
+        </div>
+        <div class="panel" id="p-postres" role="tabpanel" hidden>
+          <ul class="platos">
+            <li><div class="fila"><span class="n">Arroz con leche requemado</span><span class="pt"></span><span class="p">5,50 €</span></div><small>Con la costra de azúcar quemada al momento.</small><small class="al">Alérgenos: leche</small></li>
+            <li><div class="fila"><span class="n">Frixuelos rellenos de crema</span><span class="pt"></span><span class="p">5 €</span></div><small>Dos unidades.</small><small class="al">Alérgenos: gluten, huevo, leche</small></li>
+            <li><div class="fila"><span class="n">Casadielles</span><span class="pt"></span><span class="p">5 €</span></div><small>Rellenas de nuez y anís.</small><small class="al">Alérgenos: gluten, frutos de cáscara</small></li>
+            <li><div class="fila"><span class="n">Tarta de queso casera</span><span class="pt"></span><span class="p">6 €</span></div><small>Cremosa, al horno.</small><small class="al">Alérgenos: gluten, huevo, leche</small></li>
+          </ul>
+        </div>
+        <div class="panel" id="p-bebida" role="tabpanel" hidden>
+          <ul class="platos">
+            <li><div class="fila"><span class="n">Botella de sidra natural</span><span class="pt"></span><span class="p">4 €</span></div><small>Te la escanciamos en la mesa.</small><small class="al">Alérgenos: sulfitos</small></li>
+            <li><div class="fila"><span class="n">Sidra de nueva expresión</span><span class="pt"></span><span class="p">9 €</span></div><small>Filtrada, para beber sin escanciar.</small><small class="al">Alérgenos: sulfitos</small></li>
+            <li><div class="fila"><span class="n">Vino de la casa</span><span class="pt"></span><span class="p">14 €</span></div><small>Botella, tinto o blanco.</small><small class="al">Alérgenos: sulfitos</small></li>
+            <li><div class="fila"><span class="n">Agua, refrescos y cerveza</span><span class="pt"></span><span class="p">2,50 €</span></div></li>
+            <li><div class="fila"><span class="n">Café</span><span class="pt"></span><span class="p">1,60 €</span></div></li>
+          </ul>
+        </div>
+        <p class="nota"><b>Muestra</b><span>Platos y precios de ejemplo. En tu web la carta va en texto, no en una foto ni en un PDF: se lee bien en el móvil, la encuentra Google y cambiar un precio es un momento. Los alérgenos de cada plato, a un toque.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion casa">
+  <div class="env casa-grid">
+    <figure>
+      <img src="img/llagar.jpg" width="1400" height="1010" loading="lazy" alt="Llagar tradicional de madera para prensar la manzana, en una nave de piedra">
+      <figcaption>Un llagar tradicional, donde se prensa la manzana.</figcaption>
+    </figure>
+    <div>
+      <h2>Sidra de aquí, escanciada en la mesa.</h2>
+      <p>Trabajamos con llagares de la comarca y la sidra se escancia al momento, como se ha hecho siempre: botella en alto, vaso abajo y un culín para cada uno.</p>
+      <p>En la cocina, recetas de casa: fabada, pote los días de frío y el cachopo para compartir.</p>
+      <ul class="chips"><li>Escanciado en la mesa</li><li>Terraza cubierta</li><li>Comedor para grupos</li><li>Menú infantil</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="reservar">
+  <div class="env">
+    <div class="titulo">
+      <h2>Reservar mesa</h2>
+      <p>Pide tu mesa en un minuto. Te confirmamos por WhatsApp.</p>
+    </div>
+    <div class="reserva-grid">
+      <div>
+        <form class="form" id="form-reserva" novalidate>
+          <div class="campo mitad"><label for="fecha">Día</label><input type="date" id="fecha" name="fecha" required></div>
+          <div class="campo mitad"><label for="hora">Hora</label><select id="hora" name="hora" required></select></div>
+          <div class="campo"><label for="personas">Personas</label>
+            <select id="personas" name="personas" required>
+              <option value="2">2 personas</option><option value="1">1 persona</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option><option value="6">6 personas</option><option value="7">7 personas</option><option value="8">8 personas</option><option value="9">9 personas</option><option value="10">10 personas</option><option value="11">11 personas</option><option value="12">12 personas</option><option value="13">Más de 12</option>
+            </select></div>
+          <div class="campo mitad"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+          <div class="campo mitad"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required></div>
+          <div class="campo"><label for="comentario">¿Algo que debamos saber? <span style="font-weight:400;color:var(--gris)">(opcional)</span></label><textarea id="comentario" name="comentario" placeholder="Trona, alergias, un cumpleaños…"></textarea></div>
+          <label class="check"><input type="checkbox" name="privacidad" required> He leído la política de privacidad y acepto que usen mis datos para gestionar la reserva.</label>
+          <p class="aviso-form" id="aviso-reserva" role="alert"></p>
+          <button class="btn" type="submit">Pedir la reserva</button>
+        </form>
+        <div class="ok" id="ok-reserva" hidden>
+          <h3>¡Reserva pedida!</h3>
+          <p id="ok-texto"></p>
+          <p class="nota"><b>Muestra</b><span>Aquí no se envía nada. En tu web, la reserva te llegaría al momento por correo o por WhatsApp, con todos los datos.</span></p>
+          <button class="btn btn-sec" type="button" id="otra">Hacer otra reserva</button>
+        </div>
+      </div>
+      <aside class="lateral">
+        <h3>¿Es para hoy?</h3>
+        <p>Para reservas del mismo día o grupos de más de 12, mejor llámanos y te buscamos hueco.</p>
+        <a class="btn" href="#" data-demo="llamar">Llamar al 985 000 000</a>
+        <a class="btn btn-sec" href="#" data-demo="whatsapp">Escribir por WhatsApp</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="seccion horario" id="horario">
+  <div class="env horario-grid">
+    <div>
+      <div class="titulo" style="margin-bottom:14px"><h2>Horario</h2></div>
+      <p class="estado claro" data-estado><i></i><span>Abierto</span></p>
+      <table class="tabla">
+        <tr data-d="1"><th>Lunes</th><td>Cerrado por descanso</td></tr>
+        <tr data-d="2"><th>Martes</th><td>12:30–16:30 · 20:00–23:30</td></tr>
+        <tr data-d="3"><th>Miércoles</th><td>12:30–16:30 · 20:00–23:30</td></tr>
+        <tr data-d="4"><th>Jueves</th><td>12:30–16:30 · 20:00–23:30</td></tr>
+        <tr data-d="5"><th>Viernes</th><td>12:30–16:30 · 20:00–00:30</td></tr>
+        <tr data-d="6"><th>Sábado</th><td>12:30–16:30 · 20:00–00:30</td></tr>
+        <tr data-d="0"><th>Domingo</th><td>12:30–17:00</td></tr>
+      </table>
+      <p class="dir">Nava (Asturias)</p>
+      <p>Aparcamiento público a dos minutos andando.</p>
+    </div>
+    <div>
+      <div class="mapa" id="mapa">
+        <div>
+          <div class="pin" aria-hidden="true"></div>
+          <button class="btn" type="button" id="cargar-mapa">Ver el mapa</button>
+          <p>El mapa de Google se carga al tocarlo. Así la web no pone cookies de Google a quien no lo abre.</p>
+        </div>
+      </div>
+      <div class="botones"><a class="btn" href="#" data-demo="llegar">Cómo llegar</a><a class="btn btn-sec" href="#" data-demo="llamar">Llamar</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="env">
+    <div class="titulo">
+      <h2>Lo que dicen</h2>
+      <p>Reseñas de ejemplo. En tu web saldrían las tuyas de Google.</p>
+    </div>
+    <div class="resenas">
+      <figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>La sidra, en su punto, y el cachopo da para tres. Nos atendieron como si fuéramos de casa. Volveremos en las fiestas.</blockquote><figcaption>Marta G. · Google</figcaption></figure>
+      <figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><blockquote>Menú del día un martes: fabada de diez y el arroz con leche requemado al momento.</blockquote><figcaption>Iván R. · Google</figcaption></figure>
+      <figure class="resena"><div class="estrellas" aria-label="4 de 5">★★★★☆</div><blockquote>Reservamos para doce por la web y nos tenían la mesa lista. Un sábado, eso sí, hay ruido.</blockquote><figcaption>Lucía P. · Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="env">
+    <div class="pie">
+      <div><p class="marca-n">Les Mazanes</p><p>Sidrería en Nava (Asturias)</p></div>
+      <div><h3>Contacto</h3><p><a href="#" data-demo="llamar">985 000 000</a></p><p><a href="#" data-demo="whatsapp">WhatsApp</a></p><p><a href="#" data-demo="correo">reservas@lesmazanes.example</a></p></div>
+      <div><h3>Síguenos</h3><p><a href="#" data-demo="redes">Instagram</a></p><p><a href="#" data-demo="redes">Facebook</a></p></div>
+      <div><h3>Legal</h3><p><a href="#" data-demo="legal">Aviso legal</a></p><p><a href="#" data-demo="legal">Privacidad</a></p><p><a href="#" data-demo="legal">Cookies</a></p></div>
+    </div>
+    <details class="creditos"><summary>Créditos de las fotos</summary><!--CREDITOS--><ul><li>Escanciado y cachopo: imágenes generadas con IA (Google Flow) para esta muestra.</li><li><a href="https://commons.wikimedia.org/wiki/File%3AFabada_Asturiana_y_Compangu_%2813231802453%29.jpg" rel="noopener">Fabada Asturiana y Compangu (13231802453)</a>, de Flavio Lorenzo Sánchez from Gijón, España · <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AChorizo_a_la_sidra.jpg" rel="noopener">Chorizo a la sidra</a>, de Lu from Seattle, USA · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3AQueso_azul_El_Cabriteru_.jpg" rel="noopener">Queso azul El Cabriteru </a>, de QAEC · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File%3ALlagar_%2850685944141%29.jpg" rel="noopener">Llagar (50685944141)</a>, de Ángel M. Felicísimo from Mérida, España · <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a></li></ul><p>Fotos de Wikimedia Commons, recortadas y reducidas para la web. Se usan con su licencia; en la web real irían las fotos del negocio.</p><!--/CREDITOS--></details>
+    <p class="firma">Web de muestra hecha por Cristian Petre. Les Mazanes no existe: es un ejemplo con datos inventados.</p>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Acciones rápidas"><a href="#" data-demo="llamar">Llamar</a><a class="prin" href="#reservar">Reservar</a><a href="#" data-demo="llegar">Cómo llegar</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var MSG = {
+    llamar: 'este botón llama directamente a tu teléfono. Aquí el número es de ejemplo.',
+    whatsapp: 'este botón abre WhatsApp con un mensaje ya escrito: «Hola, quería reservar mesa…».',
+    llegar: 'este botón abre Google Maps con la ruta hasta tu puerta.',
+    redes: 'aquí van tus perfiles de Instagram y Facebook.',
+    legal: 'aviso legal, privacidad y cookies adaptados a tu negocio (RGPD y LSSI).',
+    correo: 'este enlace abre el correo para escribiros.'
+  };
+  var toast = document.getElementById('toast'), tt;
+  function aviso(t){ toast.innerHTML = '<b>En tu web:</b> ' + t; toast.classList.add('ver'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('ver'); }, 5000); }
+  document.addEventListener('click', function(e){ var a = e.target.closest('[data-demo]'); if(!a) return; e.preventDefault(); aviso(MSG[a.dataset.demo] || ''); });
+
+  // Horario en minutos (0 = domingo). Los cierres de madrugada pasan de 1440.
+  var H = {0:[[750,1020]],1:[],2:[[750,990],[1200,1410]],3:[[750,990],[1200,1410]],4:[[750,990],[1200,1410]],5:[[750,990],[1200,1470]],6:[[750,990],[1200,1470]]};
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function madrid(){ return new Date(new Date().toLocaleString('en-US', {timeZone:'Europe/Madrid'})); }
+  function hm(x){ x = x % 1440; return String(Math.floor(x/60)).padStart(2,'0') + ':' + String(x%60).padStart(2,'0'); }
+  function estado(){
+    var n = madrid(), d = n.getDay(), m = n.getHours()*60 + n.getMinutes(), i, r;
+    for(i=0;i<H[d].length;i++){ r=H[d][i]; if(m>=r[0] && m<r[1]) return {si:true, t:'Abierto ahora · hasta las ' + hm(r[1])}; }
+    var ay = H[(d+6)%7];
+    for(i=0;i<ay.length;i++){ r=ay[i]; if(r[1]>1440 && m<r[1]-1440) return {si:true, t:'Abierto ahora · hasta las ' + hm(r[1])}; }
+    for(var k=0;k<8;k++){ var dd=(d+k)%7; for(i=0;i<H[dd].length;i++){ r=H[dd][i]; if(k===0 && r[0]<=m) continue;
+      return {si:false, t:'Cerrado · abrimos ' + (k===0?'hoy':k===1?'mañana':'el ' + DIAS[dd]) + ' a las ' + hm(r[0])}; } }
+    return {si:false, t:'Cerrado'};
+  }
+  function pinta(){
+    var e = estado();
+    document.querySelectorAll('[data-estado]').forEach(function(el){ el.classList.toggle('si', e.si); el.classList.toggle('no', !e.si); el.querySelector('span').textContent = e.t; });
+    var hoy = madrid().getDay();
+    document.querySelectorAll('.tabla tr[data-d]').forEach(function(tr){ tr.classList.toggle('hoy', +tr.dataset.d === hoy); });
+  }
+  pinta(); setInterval(pinta, 60000);
+
+  // Carta: pestañas y alérgenos
+  var tabs = document.querySelectorAll('.pestanas button');
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-selected', x === b); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.hidden = p.id !== b.getAttribute('aria-controls'); });
+  }); });
+  document.getElementById('ver-al').addEventListener('change', function(e){ document.querySelector('.carta-lista').classList.toggle('ver-al', e.target.checked); });
+
+  // Reservas (muestra: no envía nada)
+  var f = document.getElementById('form-reserva'), fecha = f.fecha, hora = f.hora, msg = document.getElementById('aviso-reserva');
+  function iso(n){ return n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0'); }
+  fecha.min = iso(madrid());
+  function huecos(d){
+    if(d === 1) return [];
+    var comida = ['13:00','13:30','14:00','14:30','15:00','15:30'];
+    if(d === 0) return comida;
+    var cena = ['20:30','21:00','21:30','22:00','22:30']; if(d === 5 || d === 6) cena.push('23:00');
+    return comida.concat(cena);
+  }
+  function horas(){
+    msg.textContent = '';
+    if(!fecha.value){ hora.innerHTML = '<option value="">Elige antes el día</option>'; hora.disabled = true; return; }
+    var p = fecha.value.split('-').map(Number), d = new Date(p[0], p[1]-1, p[2]).getDay(), hs = huecos(d);
+    if(fecha.value === iso(madrid())){ var n = madrid(), lim = n.getHours()*60 + n.getMinutes() + 60;
+      hs = hs.filter(function(h){ var q = h.split(':').map(Number); return q[0]*60 + q[1] >= lim; }); }
+    if(fecha.value < iso(madrid())){ hs = []; }
+    if(!hs.length){ hora.innerHTML = '<option value="">Sin horas libres</option>'; hora.disabled = true;
+      msg.textContent = d === 1 ? 'Los lunes descansamos. Elige otro día.' : (fecha.value < iso(madrid()) ? 'Ese día ya pasó.' : 'Para hoy ya no quedan horas: llámanos y te buscamos hueco.'); return; }
+    hora.disabled = false;
+    hora.innerHTML = '<option value="">Elige hora</option>' + hs.map(function(h){ return '<option>' + h + '</option>'; }).join('');
+  }
+  fecha.addEventListener('change', horas); horas();
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); msg.textContent = '';
+    if(!fecha.value){ msg.textContent = 'Elige el día.'; fecha.focus(); return; }
+    if(!hora.value){ msg.textContent = 'Elige la hora.'; hora.focus(); return; }
+    if(f.personas.value === '13'){ msg.textContent = 'Para más de 12 personas, llámanos y lo preparamos.'; return; }
+    if(!f.nombre.value.trim()){ msg.textContent = 'Falta tu nombre.'; f.nombre.focus(); return; }
+    if(f.telefono.value.replace(/\D/g,'').length < 9){ msg.textContent = 'Revisa el teléfono: faltan números.'; f.telefono.focus(); return; }
+    if(!f.privacidad.checked){ msg.textContent = 'Marca la casilla de privacidad para seguir.'; return; }
+    var p = fecha.value.split('-').map(Number), dia = new Date(p[0], p[1]-1, p[2]).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'}).replace(',', '');
+    var np = +f.personas.value;
+    document.getElementById('ok-texto').textContent = 'Mesa para ' + np + (np === 1 ? ' persona' : ' personas') + ' el ' + dia + ' a las ' + hora.value + ', a nombre de ' + f.nombre.value.trim() + '. Te confirmamos por WhatsApp en un rato.';
+    f.hidden = true; document.getElementById('ok-reserva').hidden = false;
+  });
+  document.getElementById('otra').addEventListener('click', function(){ f.reset(); horas(); f.hidden = false; document.getElementById('ok-reserva').hidden = true; });
+
+  // Mapa: solo se carga si lo piden
+  document.getElementById('cargar-mapa').addEventListener('click', function(){
+    document.getElementById('mapa').innerHTML = '<iframe title="Mapa de Nava (Asturias)" src="https://maps.google.com/maps?q=Nava%2C%20Asturias&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+  });
+})();
+</script>
+</body>
+</html>
